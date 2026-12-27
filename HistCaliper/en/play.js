@@ -6,7 +6,7 @@ function showWitness(r){
  let q=""
  return `<article class="sourceStep ${on?'now':''}" id="stop${k}"><button class="waypoint" onclick="selTime(tm.sel,${k})" aria-current="${on?'step':'false'}"><small>Stop  ${k+1}  ${yr(v[0])} ${v[3]?' (estimated)':''}</small><strong>${esc(v[7][0].idea)}</strong>${esc(author)} · “${esc(title)}”</button>${text?'<p>'+text+'</p>':''}${q}<details><summary>Idea and sources · ${v[7].length}</summary>${v[7].map(a=>pickrow('linkEntry('+r.j+','+a.entity+')',esc(a.idea))).join('')}${la&&k===2?'<button onclick="argDetail(42809)">The argument in Petrarch</button>':''}</details></article>`
  })
- return `<div class="fline"><button class="stlink" onclick="cleanTime()">All lineages</button><small>${languages[r.j]} · Stop  ${r.id} </small></div><h2>${esc(r.n)}</h2><small>In chronological order · ${stations.length} </small><div class="stops">${stations.join('')}</div>`
+ return `<div class="fline"><button class="stlink" onclick="cleanTime()">All lineages</button><small>${languages[r.j]} · Lineage ${r.id} </small></div><h2>${esc(r.n)}</h2><small>${stations.length} sources in chronological order</small><div class="stops">${stations.join('')}</div>`
 }
 function followStation(){
  let p=tm

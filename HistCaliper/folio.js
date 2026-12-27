@@ -3,12 +3,12 @@ let bookPass,cosmos,whoGraph
 const enDomain=['Ethics','Politics','Epistemology','Metaphysics','Religion','Natural science','Art','Education','Other']
 cNames[1]='Teaching|Food preparation|Legal objections|Seasons|Repentance|Honours|Religious deceit|Church unity|Faith|Church authority|Conspiracy|Stipulation|Prodigies|Providence|Victory|Selection|Happiness|Omens|Rhetoric|Liberty|Public worship|Restraint|Roman power|Restitution|Temperance|Possession|Cultivation|Redemption|Siege warfare|Love|Etymology|Legacies|Fortune|Oaths|Senate|Liability|Guilt|Pillage|Trinity|Civil war|Perception|God|Judgement|Kingship|Caesar|Piety|Tides|Children|Prohibitions|Torture|Animals|Immortality|Roman influence|Salvation|Peace|Poetry|Divine punishment|Corruption|Friendship|Clergy|Marriage|Deception|Luxury|Virtue'.split('|')
 groupNames[1]='Roman law|Imperial legislation|Christian theology|Greco-Roman myth|The Old Testament|Cicero|Greek philosophy|Caesar and the Republic|Punic wars|The Crusades|Seneca and ethics|Alexander|Imperial Rome|Classical poetry|Fathers of the Church|Kingship|Sulla|Roman comedy|Carolingian rule|Papal law'.split('|')
-const langTabs=(j,f)=>`<div class="switches"><button class="${j?'':'active'}" onclick="${f}(0)">中文典籍</button><button class="lat ${j?'active':''}" onclick="${f}(1)">Latin Corpus</button></div>`
+const langTabs=(j,f)=>`<div class="switches"><button class="${j?'':'active'}" onclick="${f}(0)">中文典籍</button><button class="lat ${j?'active':''}" onclick="${f}(1)">Latin texts</button></div>`
 function glow(g,x,y,R,color,strength=.25){
  let a=g.createRadialGradient(x,y,0,x,y,R);a.addColorStop(0,color+Math.round(strength*255).toString(16).padStart(2,'0'));a.addColorStop(.37,color+Math.round(strength*82).toString(16).padStart(2,'0'));a.addColorStop(1,color+'00');g.fillStyle=a;g.fillRect(x-R,y-R,R*2,R*2)
 }
 function writeGlow(g,s,x,y,c=ink,f=15,al='left'){
- g.save();g.font=`${f}px "Times New Roman",SimSun,"Noto Serif CJK SC",serif`;g.textAlign=al;g.textBaseline='middle';g.lineJoin='round';g.lineWidth=4;g.strokeStyle='#07131fc9';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y);g.restore()
+ g.save();g.font=`${f}px "Times New Roman",SimSun,"Noto Serif CJK SC",serif`;g.textAlign=al;g.textBaseline='middle';g.lineJoin='round';g.lineWidth=4.6;g.strokeStyle='#07131ff2';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y);g.restore()
 }
 async function panorama(turn){
  mount(`<div class="pan">${surface()}<div class="intro"><div class="eyebrow">AAAI 2027</div><h1>文脉星汉</h1><div class="englishName" lang="en">Constellations of Ideas</div><p>借助人工智能，从两千年中西典籍中<br>识别思想关联，追溯思想流变。</p><div class="livecount" id="totals">正在展开双语典籍…</div><div class="door"><button onclick="tab(4)">思想社群<small>哪些人物和思想相互关联？</small></button><button onclick="tab(5)">思想聚类<small>哪些表述有相近的含义？</small></button><button onclick="tab(3)">思想传承<small>同一主张如何被后人重述？</small></button></div></div><div class="credit"><div class="paperline"><a class="fulltitle" lang="en" href="https://arxiv.org/abs/2612.24578" target="_blank" rel="noopener">HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction</a><a class="readPaper" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.24578">阅读论文 ↗</a></div><div class="signature"><span>网站作者　潘娅婷</span><small>北京大学数字人文研究中心</small></div></div><div class="placard">每点一条思想　·　拖动旋转，点选进入相应语种的思想聚类</div></div>
@@ -25,8 +25,8 @@ async function panorama(turn){
  if(!on&&!dirty&&!reset&&(reduced||panel.lock))return
  if(!down&&!reduced&&!panel.lock)angle+=dt*.000102
  if(on){year=Math.min(2000,year+dt*.112);if(year>=2000){on=false;$('eraPlay').textContent='重新播放'}$('era').value=year;dirty=true}
- let m=w<760,ratio=g.canvas.width/w,W=g.canvas.width,H=g.canvas.height,L=Math.min(w*(m?.66:.448),h*.78),progress=reduced?1:1-(1-clamp((t-begin)/1900,0,1))**3
- let centerX=w*(m?.5:.685),centerY=h*.49
+ let m=w<=760,ratio=g.canvas.width/w,W=g.canvas.width,H=g.canvas.height,L=Math.min(w*(m?.66:.414),h*.78),progress=reduced?1:1-(1-clamp((t-begin)/1900,0,1))**3
+ let centerX=w*(m?.5:.701),centerY=h*.49
  let im=sets.img;if(!im||im.width!==W||im.height!==H)im=sets.img=g.createImageData(W,H)
  let A=im.data;new Uint32Array(A.buffer).fill(0);nodes=[]
  for(let j of [1,0]){
@@ -47,7 +47,7 @@ async function panorama(turn){
  let keys=j?[6,18,23,41,59,29,63,16,55]:[46,21,15,19,57,34,1,8,30]
  for(let k of keys){let b=k*3;if(bins[b+2]<10)continue
  let x=bins[b]/bins[b+2],y=bins[b+1]/bins[b+2],s=cNames[j][k],width=(j?s.length*7.6:s.length*16)
- if(x-width/2<w*(m?.02:.416)||x+width/2>w-10||y<28||y>h-46||nodes.some(n=>Math.abs(n.x-x)<(n.width+width)/2+28&&Math.abs(n.y-y)<58))continue
+ if(x-width/2<w*(m?.02:.475)||x+width/2>w-10||y<28||y>h-46||nodes.some(n=>Math.abs(n.x-x)<(n.width+width)/2+28&&Math.abs(n.y-y)<58))continue
  nodes.push({j,k,x,y,s,width})}
  }
  g.putImageData(im,0,0)
@@ -56,15 +56,15 @@ async function panorama(turn){
  g.save();g.translate(a.cx,a.cy);g.rotate(-.36);g.scale(1,.55);glow(g,0,0,L*.69,col,Math.min(1,a.count/96000)*.22);g.restore()
  for(let k=0;k<a.n;k+=a.count<4500?45:1533){let x=a.points[k],y=a.points[k+1],r=1.4+Math.sin(k+t/650)*.72;orb(g,x,y,r*.78,tints[j]);if(k%4599===0)glow(g,x,y,r*6,col,.42)}
  }g.globalCompositeOperation='source-over'
- if(!m){let fade=g.createLinearGradient(w*.28,0,w*.53,0);fade.addColorStop(0,'#07131f');fade.addColorStop(1,'#07131f00');g.fillStyle=fade;g.fillRect(0,0,w*.54,h)}
+ if(!m){let fade=g.createLinearGradient(w*.36,0,w*.56,0);fade.addColorStop(0,'#07131f');fade.addColorStop(.38,'#07131feb');fade.addColorStop(1,'#07131f00');g.fillStyle=fade;g.fillRect(0,0,w*.56,h)}
  for(let n of nodes){orb(g,n.x,n.y,2.7,ink);rule(g,n.x,n.y-3,n.x,n.y-16,tints[n.j]);writeGlow(g,n.s,n.x,n.y-24,ink,m?13:16,'center')}
- for(let j of [0,1]){let a=sets[j],x=clamp(a.cx+(j?.27:-.28)*L,m?55:w*.45,w-66),y=clamp(a.cy+(j?-.245:.25)*L,30,h-46)
+ for(let j of [0,1]){let a=sets[j],x=clamp(a.cx+(j?.27:-.28)*L,m?57:w*.54,w-72),y=clamp(a.cy+(j?-.245:.25)*L,30,h-46)
  writeGlow(g,j?'Latin Corpus':'中文典籍',x,y,tints[j],m?16:20,'center')}
  if(dirty){$('eray').textContent=year>=2000?'全时段':yr(Math.floor(year))+' 年';$('totals').innerHTML=sets.map((a,j)=>`<span style="color:${tints[j]}">${j?'Latin':'中文'}　${num(a.count)}${j?' ideas':' 条思想'}</span>`).join('');dirty=false}
  },20)
  cv.onwheel=e=>{e.preventDefault();magnify(e.deltaY<0?1.35:1/1.35)}
  cv.onpointerdown=e=>{down=[e.offsetX,e.offsetY];cv.setPointerCapture(e.pointerId);moved=false}
- let hit=(x,y)=>{for(let a of nodes)if(Math.abs(a.x-x)<a.width/2+6&&Math.abs(a.y-y-18)<22)return a
+ let hit=(x,y)=>{if(cv.clientWidth>760&&x<cv.clientWidth*.438)return;for(let a of nodes)if(Math.abs(a.x-x)<a.width/2+6&&Math.abs(a.y-y-18)<22)return a
  let best=144,r;sets.forEach((a,j)=>{for(let i=0;i<a.n;i+=3){let d=(a.points[i]-x)**2+(a.points[i+1]-y)**2;if(d<best){best=d;r={j,k:a.points[i+2]}}}});return r}
  cv.onpointermove=e=>{if(down){let dx=e.offsetX-down[0],dy=e.offsetY-down[1];if(Math.abs(dx)+Math.abs(dy)>1)moved=true;angle+=dx*.006;pitch+=dy*.007;down=[e.offsetX,e.offsetY];dirty=true;info()}else if(performance.now()-stamp>90){stamp=performance.now();let a=hit(e.offsetX,e.offsetY);info(e,a?cNames[a.j][a.k]:'')}}
  cv.onpointercancel=()=>down=null
