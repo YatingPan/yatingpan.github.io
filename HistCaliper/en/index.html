@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore how ideas recur and change across 2,500 years of Chinese and Latin writing in the HistCaliper interactive atlas."><meta name="theme-color" content="#07131f"><title>Constellations of Ideas · HistCaliper</title>
+<link rel="stylesheet" href="../atlas.css"><script defer src="atlas.js"></script><link rel="stylesheet" href="../study.css"><script defer src="study.js"></script><script defer src="sky.js"></script><script defer src="plates.js"></script><link rel="stylesheet" href="../folio.css"><script defer src="folio.js?v=2"></script><script defer src="cases.js"></script><link rel="stylesheet" href="../play.css"><script defer src="play.js"></script><link rel="stylesheet" href="../site.css?v=2"><link rel="alternate" hreflang="zh-CN" href="../"></head>
+<body>
+<header>
+<button class="brand" onclick="tab(7)" aria-label="Return to the panorama"><svg viewBox="0 0 42 36" width="42" id="seal" fill="none" stroke="currentColor" stroke-width="1.25"></svg>Constellations of Ideas <i lang="zh-CN">文脉星汉</i></button>
+<nav><button data-mode="7" onclick="tab(7)">Panorama</button><button data-mode="4" onclick="tab(4)">Communities</button><button data-mode="5" onclick="tab(5)">Clusters</button><button data-mode="3" onclick="tab(3)">Lineages</button><button data-mode="2" onclick="tab(2)">Case studies</button><button data-mode="0" onclick="tab(0)">Works</button><button data-mode="8" onclick="tab(8)">People</button><button data-mode="1" onclick="tab(1)">Compare</button></nav><div class="right"><a id="edition" lang="zh-CN" hreflang="zh-CN" href="../" onclick="this.href=this.pathname+location.hash">中文</a><button onclick="about.showModal()" id="aboutB">Methods</button><button title="Full screen" aria-label="Full screen" onclick="screenmode()" class="ic"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div>
+</header>
+<main>
+<section id="network">
+<div id="stage"><canvas id="map"></canvas><canvas id="spark"></canvas><div id="tip" hidden></div></div>
+<aside id="left">
+<div id="langs"><button class="on" onclick="language('zh')">Chinese texts</button><button onclick="language('la')">Latin texts</button></div>
+<div id="stats"></div>
+<div id="field"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" placeholder="Search works, people or ideas" autocomplete="off" aria-label="Search works, people or ideas"><kbd>/</kbd></div>
+<div id="results" hidden></div>
+<div id="legend"><div class="tag">Groups of works <button onclick="filter(-1)">Show all</button></div><div id="colors"></div>
+<p id="hint">Large dots represent works. Small dots represent ideas.<br>Darker lines connect works that share more ideas.</p></div>
+</aside>
+<div id="control"><button onclick="perform()" id="guide"></button><span id="guidewords"></span></div>
+<div id="tools"><button title="Zoom in" onclick="zoom(1.55)">＋</button><button title="Zoom out" onclick="zoom(1/1.55)">−</button><button title="Reset" class="ic" onclick="home()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1V5M12 19V23M1 12H5M19 12H23"/></svg></button></div>
+<div id="bar"><span>Minimum shared ideas</span><input type="range" id="level" value="1" min="1" max="35" aria-label="Minimum number of shared ideas"><output id="v"></output><span id="ec"></span></div>
+<div id="help">Scroll to zoom, drag to pan or select a work.</div>
+</section>
+<section id="pair" hidden></section><section id="study" hidden></section>
+<aside id="drawer" hidden></aside><div id="status">Loading the atlas…</div>
+</main>
+<div id="deck"><div id="caption" role="status" aria-live="polite"></div><div id="strip">
+<button id="run" onclick="perform()" disabled>Play</button>
+<button id="movie" onclick="present()">Full tour</button>
+<button id="whole" hidden onclick="allTime()">Play by year</button><div id="track"><input id="position" type="range" min="0" max="10000" aria-label="Playback position" value="0"><div id="ticks"></div></div>
+<output id="clock"></output>
+<button id="voice" onclick="listen()" aria-pressed="false" title="Read captions aloud using an English voice on this device">Narration</button>
+<div id="lens"><button aria-label="Zoom in" onclick="magnify(1.35)">＋</button><button aria-label="Zoom out" onclick="magnify(1/1.35)">−</button><button onclick="magnify(0)">Reset</button></div>
+</div></div>
+<dialog id="paper"><button class="x" aria-label="Close" onclick="paper.close()">×</button>
+<p>AAAI 2027 Main technical track</p><h2 lang="en">HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction</h2>
+<p>Yating Pan, Qi Su and Jun Wang</p><p>How can a language model distinguish a claim from a report or a rebuttal? HistCaliper uses guidelines developed with scholars to identify ideas and their relationships. Three historical case studies trace what happens when later authors return to earlier claims.</p>
+<a href="https://arxiv.org/abs/2612.24578" target="_blank" rel="noopener">Abstract</a>   <a href="https://arxiv.org/pdf/2612.24578" target="_blank" rel="noopener">Read the paper (PDF)</a>　 <a href="https://github.com/YatingPan/HistCaliper" target="_blank" rel="noopener">GitHub</a></dialog>
+<dialog id="about"><button class="x" onclick="about.close()" aria-label="Close">×</button>
+<h2>Constellations of Ideas</h2><button class="action" onclick="about.close();paper.showModal()">Read the paper</button><p>Yating Pan, Qi Su and Jun Wang, Peking University</p>
+<p>Constellations of Ideas · Explore how ideas travel across centuries of Chinese and Latin writing.</p><h3>Reading the panorama and the people network</h3><p>An idea lights up at its earliest recorded date in this corpus. We projected each language separately and adjusted its position and tilt for display. Distance between the two clouds has no cross-language meaning. The people network links figures who hold or report the same idea. A second view shows direct links. The labels preserve aliases and unnamed roles. Communities use the full graph. A link appears only once the record and both endpoints have appeared. The cluster view dates an idea to its earliest selected source.</p><h3>Lineages and dates</h3><p>Each lineage includes at least three ideas and two authors. The timeline covers 274 Chinese and 525 Latin lineages. Arcs join related statements over time, with one example per work. The most frequent subject among the records determines the subject filter.</p><p>Dates follow the study. Some translations take the date of the original, and works bound together can share one date. The study assigns 1250 CE to three missing dates. The author of a work may differ from the speaker. Periods include the starting year and exclude the ending year.</p>
+<h3>Communities and clusters</h3><p>We used the Leiden algorithm on the weighted graph for each corpus and ranked the top 20 communities by entity count. The third dimension shows the logarithm of connectivity. We grouped BGE-M3 embeddings into 64 semantic clusters per language and projected them onto three principal components for exploration. Group names reflect representative entries.</p>
+<h3>Works</h3><p>Large dots represent works. Their size reflects the number of ideas recorded in each work. A line joins two works listed as sources of the same idea. Darker lines mean more shared ideas. Moving lights help you follow links and do not indicate a direction of transmission. Select a work to explore connections.</p>
+<p>A t-SNE projection uses cosine similarity across ideas, people and works, with extra weight on ideas. The layout separates overlapping points and assigns seven colors by proximity. These colors differ from the graph communities in the paper. Small dots show the density of ideas around each work. Zoom in to select examples. Distance has no geographic or chronological meaning.</p>
+<h3>Sources and scope</h3><p>The Chinese corpus covers 243 works in the philosophy volume of Zhongguo Xueshu Mingzhu Tiyao. The Latin Library contributes 635 units, split into 739 bibliographic entries by title and author. Across the two corpora the graphs contain 285,221 ideas, 76,369 people and work entries, and 390,393 relations, including 48,990 without a type.</p>
+<p>This atlas adapts the HistCaliper paper by Yating Pan, Qi Su and Jun Wang and the public IdeaGraph-Silver annotations (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). We rounded coordinates for display. Search and comparison show selected entries, and the people network focuses on well-connected figures. Line widths use aggregate counts. Thin lines show a sample. Select an unlabeled point to explore its group. Consult the original works before inferring quotation, influence or intellectual descent.</p></dialog>
+</body></html>

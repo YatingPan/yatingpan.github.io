@@ -1,0 +1,88 @@
+/* Layout shared by the two editions. */
+header{gap:1.6vw;padding-inline:2vw}
+header .brand{flex:none;font-size:clamp(20px,1.58vw,27px);gap:10px}
+header .brand i{font-size:clamp(17px,1.38vw,23px);padding-left:12px}
+header .right{white-space:nowrap;gap:1.1vw}
+header nav{gap:clamp(10px,1.25vw,27px);margin:0}
+header nav button{font-size:clamp(15px,1.15vw,20px);letter-spacing:0}
+#edition{color:#ffcb88;text-decoration:none}
+#edition:hover,.fulltitle:hover{text-decoration:underline}
+html:lang(en) .brand{letter-spacing:-.02em;font-weight:500;font-size:clamp(22px,1.85vw,32px)}
+html:lang(en) .brand i{font-size:17px;letter-spacing:.1em}
+#study .pan{overflow-y:auto;--edge:5%;--col:min(38vw,580px);padding:clamp(16px,3.4vh,58px) 0 clamp(15px,2.7vh,46px)}
+#study .pan .intro{margin:auto 0 auto var(--edge);width:var(--col);flex:none}
+#study .intro h1{font-size:clamp(46px,min(4.5vw,7.2vh),89px);line-height:1.12;margin:1.5vh 0 1vh}
+#study .intro .eyebrow{letter-spacing:.21em;font-size:clamp(14px,1.12vw,19px);color:#eac18d}
+.englishName{font:clamp(31px,min(2.96vw,4.55vh),59px)/1.14 'Times New Roman',serif;letter-spacing:-.025em;color:#f0ca93}
+html:lang(en) #study .intro h1{font-size:clamp(54px,min(5.8vw,8.6vh),112px);line-height:.96;letter-spacing:-.035em}
+html:lang(en) #study .intro h1 em{font-weight:400;color:#f0ca93}
+#study .intro p{margin:2.15vh 0 1.6vh;font-size:clamp(16px,1.33vw,25px);line-height:1.6;max-width:24em}
+#study .intro .livecount{display:flex;flex-wrap:wrap;column-gap:1.35em;row-gap:4px;margin:0;font-size:clamp(15px,1.2vw,21px)}
+#study .intro .door{width:min(100%,490px);margin:2.4vh 0 0}
+#study .intro .door button{font-size:clamp(18px,1.46vw,26px);padding:clamp(8px,1.38vh,22px) 0}
+.door small{font-size:clamp(14px,1.1vw,20px)}
+html:lang(en) .door button{letter-spacing:0}
+html:lang(en) .door small{text-align:right;letter-spacing:0}
+.credit{position:relative;flex:none;margin:2.3vh 0 0 var(--edge);width:min(44vw,730px);text-shadow:0 2px 9px #031321}
+.paperline,.signature{display:flex;align-items:center;gap:1.25vw}
+.fulltitle{color:#e1e8ef;font:clamp(16px,1.22vw,23px)/1.28 'Times New Roman',serif;text-decoration:none;text-wrap:balance}
+.readPaper{flex:none;text-decoration:none;font-size:clamp(15px,1.1vw,21px);color:#ffd192;border:1px solid #99744a;border-radius:3px;padding:.45em .73em}
+.readPaper:hover{background:#332a21}
+.signature{margin-top:1.55vh;font-size:clamp(15px,1.16vw,21px);color:#f5e8d8;flex-wrap:wrap;row-gap:5px}
+.signature small{font-size:.95em;color:#b4c8d6}
+html:lang(en) .stHead .groupCtl,html:lang(en) .tagline,html:lang(en) .smallbar{flex-wrap:wrap;row-gap:5px}
+html:lang(en) #study .switches button{letter-spacing:0;padding:7px 10px;font-size:16px}
+html:lang(en) #study .stHead p{line-height:1.35}
+html:lang(en) #caption{line-height:1.3;min-height:3.1em;padding-inline:4%}
+html:lang(en) #strip #run{min-width:135px}
+html:lang(en) #ticks{font-size:13px}
+html:lang(en) #study .scene .tagline select[aria-label=Supplement]{margin-left:auto}
+@media(min-width:1180px) and (max-width:1360px){
+ header .brand i{display:inline;font-size:16px}
+ header .brand{gap:7px}header .brand #seal{width:32px}
+ header nav{gap:1.05vw}header .right{font-size:15px}
+ html:lang(en) header nav{gap:.99vw}
+}
+@media(min-width:761px) and (max-width:1179px){
+ header .brand i{display:block;border:0!important;padding:0;font-size:15px}
+ header .brand{display:grid;grid-template-columns:auto auto;grid-template-rows:1fr 1fr;row-gap:0;font-size:18px;line-height:1.1;letter-spacing:0}
+ header .brand svg{grid-row:1/3;width:30px}
+ html:lang(en) header .brand{font-size:18px}html:lang(en) header .brand i{font-size:13px}
+ header .right{font-size:14px}header nav{gap:1vw}header nav button{font-size:14px}
+ #study .intro .door small{display:none}.credit{width:50vw}
+ .paperline{flex-wrap:wrap;gap:8px}
+}
+@media(min-width:761px) and (max-height:780px){
+ #study .pan{padding-block:12px}
+ #study .intro h1{font-size:clamp(39px,6.7vh,53px);margin:6px 0}
+ .englishName{font-size:clamp(30px,4.4vh,38px)}
+ #study .intro p{margin-block:10px;line-height:1.45}
+ #study .intro .door{margin-top:11px}
+ #study .intro .door button{padding-block:7px}
+ .signature,.credit{margin-top:10px}
+ .credit{width:min(52vw,650px)}
+ .fulltitle{font-size:16px}
+ html:lang(en) #study .intro h1{font-size:clamp(45px,7.6vh,60px)}
+}
+@media(max-width:970px){header nav{justify-content:space-between;gap:15px}header .right{gap:14px}header .brand{height:45px}}
+@media(max-width:760px){
+ header .brand i{display:none}header .brand{gap:6px}header .right{font-size:14px;gap:11px}header nav{gap:19px;justify-content:flex-start}
+ html:lang(en) header .brand{font-size:clamp(17px,4.9vw,22px)}
+ #study .pan{--edge:5%;padding:10px 0 16px}
+ #study .pan .intro{margin:0 auto;width:90%;max-width:90%}
+ #study .intro h1{font-size:31px;margin-block:4px}
+ .englishName{font-size:clamp(25px,6.6vw,34px)}
+ html:lang(en) #study .intro h1{font-size:clamp(29px,7vw,40px);line-height:1.12}
+ html:lang(en) #study .intro h1 br{display:none}
+ html:lang(en) #study .intro h1 em:before{content:' '}
+ #study .intro .livecount{margin:9px 0;font-size:14px}
+ .credit{order:3;width:90%;margin:10px auto 0}
+ .fulltitle{font-size:15px}.signature{gap:3px 12px;margin-top:9px;font-size:14px}.paperline{gap:12px}
+ .readPaper{font-size:14px;padding:6px}
+ #study .pan .surface{flex:1;min-height:220px}
+ html:lang(en) #strip #run{min-width:0}
+ html:lang(en) #strip button{padding:4px;font-size:14px}
+ html:lang(en) #caption{font-size:15px;min-height:4.45em}
+ html:lang(en) #lens button{min-width:26px!important}
+}
+@media(max-width:400px){.right .ic{display:none}header .right{gap:9px}html:lang(en) .brand #seal{width:23px}#study .pan .paperline{display:block}.readPaper{display:inline-block;margin-top:8px}}

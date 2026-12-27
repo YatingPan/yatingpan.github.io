@@ -11,14 +11,14 @@ function writeGlow(g,s,x,y,c=ink,f=15,al='left'){
  g.save();g.font=`${f}px "Times New Roman",SimSun,"Noto Serif CJK SC",serif`;g.textAlign=al;g.textBaseline='middle';g.lineJoin='round';g.lineWidth=4;g.strokeStyle='#07131fc9';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y);g.restore()
 }
 async function panorama(turn){
- mount(`<div class="pan">${surface()}<div class="intro"><div class="eyebrow">HistCaliper　·　AAAI 2027</div><h1>文脉星汉</h1><div style="font:clamp(19px,1.8vw,32px) Times New Roman,serif;color:#efcb93;margin:-.25em 0 .9em">Constellations of Ideas</div><p>借助人工智能，从两千年中西典籍中<br>识别思想关联，追溯思想流变。</p><div class="byline"><div>作者　潘娅婷<br><small>北京大学数字人文研究中心</small></div><button onclick="paper.showModal()">阅读论文</button></div><div class="livecount" id="totals">正在展开双语典籍…</div><div class="door"><button onclick="tab(4)">思想社群<small>哪些人物和思想相互关联？</small></button><button onclick="tab(5)">思想聚类<small>哪些表述有相近的含义？</small></button><button onclick="tab(3)">思想传承<small>同一主张如何被后人重述？</small></button></div></div><div class="placard">每点一条思想　·　拖动旋转，点选进入相应语种的思想聚类</div></div>
+ mount(`<div class="pan">${surface()}<div class="intro"><div class="eyebrow">AAAI 2027</div><h1>文脉星汉</h1><div class="englishName" lang="en">Constellations of Ideas</div><p>借助人工智能，从两千年中西典籍中<br>识别思想关联，追溯思想流变。</p><div class="livecount" id="totals">正在展开双语典籍…</div><div class="door"><button onclick="tab(4)">思想社群<small>哪些人物和思想相互关联？</small></button><button onclick="tab(5)">思想聚类<small>哪些表述有相近的含义？</small></button><button onclick="tab(3)">思想传承<small>同一主张如何被后人重述？</small></button></div></div><div class="credit"><div class="paperline"><a class="fulltitle" lang="en" href="https://arxiv.org/abs/2612.24578" target="_blank" rel="noopener">HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction</a><a class="readPaper" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.24578">阅读论文 ↗</a></div><div class="signature"><span>网站作者　潘娅婷</span><small>北京大学数字人文研究中心</small></div></div><div class="placard">每点一条思想　·　拖动旋转，点选进入相应语种的思想聚类</div></div>
  <div class="yearline"><button class="plain" id="eraPlay">按年代播放</button><div><input id="era" aria-label="截至分析年" type="range" min="-800" max="2000" value="2000"><div class="dates">${['前800','前400','公元之交','400','800','1200','1600','2000'].map(x=>'<span>'+x+'</span>').join('')}</div></div><output id="eray">全时段</output></div>`)
  let s=await Promise.all(langs.map(l=>record(l+'stars')));if(turn!==phase)return
  let sets=s.map(A=>{
  let P=new Float32Array(A.length*6);A.forEach((r,i)=>P.set(r,i*6))
  return {P,count:0,points:new Float32Array(A.length*3)}
  })
- let angle=.27,pitch=.24,year=-800,last=performance.now(),on=false,down,moved,dirty=true,begin=last,nodes=[],stamp=0
+ let angle=.27,pitch=.24,year=2000,last=performance.now(),on=false,down,moved,dirty=true,begin=last,nodes=[],stamp=0
  const panel=cosmos={lock:false,scale:1,year:v=>{year=v;dirty=true},recenter:()=>{angle=.27;pitch=.24;panel.scale=1;dirty=true}}
  const cv=canvasLoop((g,w,h,t,reset)=>{
  let dt=Math.min(100,t-last);last=t
