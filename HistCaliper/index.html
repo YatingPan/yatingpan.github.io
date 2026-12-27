@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="文脉星汉以人工智能识别中西典籍中的思想关联，呈现两千余年间思想的传承与演变。Explore Chinese and Latin intellectual history through the HistCaliper interactive atlas."><title>文脉星汉 · Constellations of Ideas | HistCaliper</title>
+<link rel="stylesheet" href="atlas.css"><script defer src="atlas.js"></script><link rel="stylesheet" href="study.css"><script defer src="study.js"></script><script defer src="sky.js"></script><script defer src="plates.js"></script><link rel="stylesheet" href="folio.css"><script defer src="folio.js"></script><script defer src="cases.js"></script><link rel="stylesheet" href="play.css"><script defer src="play.js"></script></head>
+<body>
+<header>
+<button class="brand" onclick="tab(7)" aria-label="返回首页"><svg viewBox="0 0 42 36" width="42" id="seal" fill="none" stroke="currentColor" stroke-width="1.25"></svg>文脉星汉 <i>HistCaliper</i></button>
+<nav><button data-mode="7" onclick="tab(7)">全景</button><button data-mode="4" onclick="tab(4)">思想社群</button><button data-mode="5" onclick="tab(5)">思想聚类</button><button data-mode="3" onclick="tab(3)">思想传承</button><button data-mode="2" onclick="tab(2)">历史专题</button><button data-mode="0" onclick="tab(0)">典籍网络</button><button data-mode="8" onclick="tab(8)">人物网络</button><button data-mode="1" onclick="tab(1)">典籍对读</button></nav><div class="right"><button onclick="about.showModal()" id="aboutB">方法与数据</button><button title="全屏" aria-label="全屏" onclick="screenmode()" class="ic"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div>
+</header>
+<main>
+<section id="network">
+<div id="stage"><canvas id="map"></canvas><canvas id="spark"></canvas><div id="tip" hidden></div></div>
+<aside id="left">
+<div id="langs"><button class="on" onclick="language('zh')">中文典籍</button><button onclick="language('la')">拉丁文献</button></div>
+<div id="stats"></div>
+<div id="field"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" placeholder="检索书名、人物或思想" autocomplete="off" aria-label="检索书名、人物或思想"><kbd>/</kbd></div>
+<div id="results" hidden></div>
+<div id="legend"><div class="tag">典籍分组 <button onclick="filter(-1)">显示全部</button></div><div id="colors"></div>
+<p id="hint">大点代表典籍，细点代表思想。<br>两书共有的思想越多，连线越深。</p></div>
+</aside>
+<div id="control"><button onclick="perform()" id="guide"></button><span id="guidewords"></span></div>
+<div id="tools"><button title="放大" onclick="zoom(1.55)">＋</button><button title="缩小" onclick="zoom(1/1.55)">−</button><button title="复位" class="ic" onclick="home()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1V5M12 19V23M1 12H5M19 12H23"/></svg></button></div>
+<div id="bar"><span>共有思想至少</span><input type="range" id="level" value="1" min="1" max="35" aria-label="共有思想下限"><output id="v"></output><span id="ec"></span></div>
+<div id="help">滚轮缩放　·　拖动平移　·　点选典籍</div>
+</section>
+<section id="pair" hidden></section><section id="study" hidden></section>
+<aside id="drawer" hidden></aside><div id="status">正在展开图谱…</div>
+</main>
+<div id="deck"><div id="caption" role="status" aria-live="polite"></div><div id="strip">
+<button id="run" onclick="perform()" disabled>播放讲解</button>
+<button id="movie" onclick="present()">一键演示</button>
+<button id="whole" hidden onclick="allTime()">按年代播放</button><div id="track"><input id="position" type="range" min="0" max="10000" aria-label="播放进度" value="0"><div id="ticks"></div></div>
+<output id="clock"></output>
+<button id="voice" onclick="listen()" aria-pressed="false" title="使用本机中文语音朗读字幕">开启语音</button>
+<div id="lens"><button aria-label="放大" onclick="magnify(1.35)">＋</button><button aria-label="缩小" onclick="magnify(1/1.35)">−</button><button onclick="magnify(0)">复位</button></div>
+</div></div>
+<dialog id="paper"><button class="x" aria-label="关闭" onclick="paper.close()">×</button>
+<p>AAAI 2027　主会论文</p><h2 lang="en">HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction</h2>
+<p>潘娅婷、苏祺、王军</p><p>历史学者如何指导大语言模型辨认古籍中的思想，区分谁提出主张、谁转述、谁反驳？论文介绍思想图谱的构建方法，并以唐宋变革、轴心时代和文艺复兴为例，考察思想在后世的流传。</p>
+<a href="https://arxiv.org/abs/2612.24578" target="_blank" rel="noopener">论文摘要</a>　　 <a href="https://arxiv.org/pdf/2612.24578" target="_blank" rel="noopener">阅读全文（PDF）</a></dialog>
+<dialog id="about"><button class="x" onclick="about.close()" aria-label="关闭">×</button>
+<h2>文脉星汉</h2><button class="action" onclick="about.close();paper.showModal()">阅读论文</button><p>潘娅婷、苏祺、王军　北京大学</p>
+<p>Constellations of Ideas　·　从两千年中西典籍中识别思想关联，追溯思想流变。</p><h3>全景与人物</h3><p>全景以思想在本语料中的最早分析年依次点亮。两种语言的语义坐标分别投影，位置和倾角为分开展示而调整，不能据此判断跨语种相似度。人物网络用共同主张或转述的思想连接两人，另可查图谱中直接相连的人物。保留原有异名与角色项。社群按全期图谱分组，播放时按所属文献的最早分析年累积显示实体。连线须待关系和两端实体均有记录时才显示。思想聚类自所选文献中最早出现的年份起显示。</p><h3>谱系与年代</h3><p>定稿以至少三个思想、两位作者为条件，中文 274 条，拉丁文 525 条。长卷显示本语料首见、末见及各文献见证。弧线表示语义归组和时间跨度，每部书选列一条代表性表述。领域筛选按各谱系见证记录中出现最多的领域归类。</p><p>年代为研究分析年。部分译作采用底本年代，合订单元共用一个分析年，三项缺失值补定为 1250 年。文献署名与主张者分别说明。分期包含起年，不含止年。</p>
+<h3>社群与聚类</h3><p>定稿社群采用全期加权图的 Leiden 划分，前二十群按实体总数排列。节点按社群分区，群内采用原图二维坐标，第三轴按总连接数的对数展开，空间位置用于辨读。概念聚类按两语种分别训练的 BGE-M3 向量划分，各 64 簇。三维主成分投影仅供浏览。定稿社群名、簇名依代表条目拟定。</p>
+<h3>典籍网络</h3><p>每个大点是一部来源文献，大小反映所收思想数量。两部书共同出现在同一条思想的来源中，便有一条连线。连线的深浅随共有思想数变化。沿线的微光方便追踪联系，不表示传播方向。点击典籍可查看它与其他书共有的思想。</p>
+<p>布局以各书所收条目的重合程度为依据。计算时给思想较高权重，兼顾人物和著作条目，按余弦相似度经 t-SNE 投影，局部避让后按邻近位置分为七种颜色。图例以各组代表书目命名。颜色帮助辨读书群，论文的思想社群则由实体间的归属与论证关系识别。书目周围的细点表现各书所收思想的数量。放大后可点选其中的代表条目。图上距离不表示年代或地理距离。</p>
+<h3>数据与出处</h3><p>中文文献取自《中国学术名著提要》哲学卷所列的 243 部著作。拉丁文献来自拉丁文库，635 个收录单元按书名和作者拆为 739 条书目。两组分别计算，共有 285,221 条思想、76,369 个人物和著作条目、390,393 条关系，其中 48,990 条未定类型。</p>
+<p>图谱据潘娅婷、苏祺、王军的 HistCaliper 论文及 IdeaGraph-Silver 公开标注整理（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。网站将研究结果转为图形，坐标按显示精度取整。检索与对读列出所选条目，人物网络展示关联较多的人物。社群间连线宽度依据汇总数量，细线抽样显示。点选未附题名的光点可查看所在组的代表性论述。判断征引、师承或思想授受，仍须查考原典。</p></dialog>
+</body></html>

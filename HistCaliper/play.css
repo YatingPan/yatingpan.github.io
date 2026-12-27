@@ -1,0 +1,73 @@
+
+#deck{flex:none;color:var(--ink);background:#091825;border-top:1px solid #304353;position:relative;z-index:4}
+#caption{min-height:3.2em;font-size:clamp(18px,1.5vw,28px);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;padding:2px 5%;text-wrap:balance}
+#strip,#lens,.byline{display:flex;align-items:center}
+#strip{padding:0 2.6% 14px;gap:clamp(12px,1.6vw,32px);font-size:18px}
+#strip button,.byline button{min-height:42px;white-space:nowrap;padding:8px 14px;border:1px solid #435666;border-radius:3px}
+#strip #run{color:#07131f;background:#ffca83;font-weight:600;border-color:#ffca83;min-width:146px;font-size:20px}
+#strip #run:hover{background:#ffdfaa}
+#strip #movie,.byline button,#voice[aria-pressed=true]{color:#ffca83;border-color:#ba8d56}
+#strip button:hover,.byline button:hover{background:#233741}
+#track{flex:1;min-width:0}
+#position{margin:0;width:100%;accent-color:#ffca83;cursor:pointer;height:22px;display:block}
+#ticks{display:flex;justify-content:space-between;font-size:14px;color:#bdcfd8}
+#clock{font-variant-numeric:tabular-nums;color:#ffe1ae;min-width:86px;text-align:center}
+#lens{gap:5px}#lens button{min-width:42px;padding:6px 11px}
+#strip #voice{border:none;padding:6px;font-size:17px}
+#study .chrome,#study .yearline,#study .stfoot,#study #spin,#tplay,#control,#tools,#help,#study #tlead,#study #conclusion,#study .pan .placard,#study #trstat{display:none}
+body[data-view=charts] #study .stfoot{display:flex}
+#study .byline{pointer-events:auto;gap:29px;line-height:1.6;margin:20px 0;color:#f0e8d7;font-size:19px}
+.byline small{font-size:16px;color:#c0cfd6}
+.byline button{font-size:17px}
+#paper{width:min(610px,91vw);padding:34px;line-height:1.7;font-size:18px}#paper h2{line-height:1.32}#paper a{color:#ffc77b}
+#study .intro .door{margin-top:20px}
+#study .stHead{padding:12px 2.6%}#study .rail{padding-top:14px}
+.stops{margin:16px 0 0 6px;padding-left:22px;border-left:1px solid #475a6c}
+#study .sourceStep{position:relative;padding:0 0 22px;line-height:1.5}
+#study .sourceStep:before{content:'';width:10px;height:10px;border:2px solid #0a1926;background:#6b8a9e;border-radius:50%;position:absolute;top:5px;left:-29.5px}
+#study .sourceStep.now:before{background:#ffca83;box-shadow:0 0 11px #ffbe72}
+#study .sourceStep.now .waypoint,#study .sourceStep.now .waypoint small{color:#ffcd86}
+#study .waypoint{width:100%;text-align:left;font-size:17px;line-height:1.55;margin-bottom:8px;overflow-wrap:anywhere}
+.waypoint strong{display:block;font-size:19px;font-weight:500}
+#study .sourceStep p{margin:0 0 9px;font-size:16px;color:#c1d6dc}
+#study .sourceStep .source{margin:4px 0}
+#study .sourceStep blockquote{color:#f1e5d0;margin:3px 0;line-height:1.6;font-size:17px}
+#study .sourceStep details{margin:5px 0}
+#network #left{background:linear-gradient(90deg,#07131f 84%,#07131fbf 94%,transparent);padding:8px 12px 15px 0;top:2%}
+#langs{gap:0}
+#langs button,#plangs button{border:0;border-bottom:2px solid transparent;font-size:17px;font-weight:400;padding:9px 13px;color:#e2ebec;background:var(--bg)}
+#langs button.on,#plangs button.on{color:#ffd18d;background:#251f1b;border-color:#ffc477}
+#stats,#colors,#hint,#network #field input,#stats b,#bar,#bar output,#network #legend button{color:#c6d8df}
+#bar{background:#07131fd9;padding:5px;bottom:14px}
+#colors button:hover,#legend button:hover{color:#ffca83!important}
+#network #field input{background:transparent}#study .rail .lite{font-size:16px}
+#study #trinfo h2{margin:9px 0}#study button.chip{font-size:15px;color:#ffca83;background:transparent;border-bottom:1px solid #6a573b;padding:5px 0}
+#study .rail #trq{margin:0 0 9px}
+@media(min-width:761px) and (max-height:805px){
+header{height:54px}
+#study .intro h1{font-size:clamp(35px,3.5vw,63px);margin:7px 0}
+#study .intro p{line-height:1.55}
+#study .byline,#study .livecount,#study .intro .door{margin:11px 0}
+.door button{padding:9px 0}
+#strip{padding-bottom:9px}#caption{font-size:18px}
+#study .stHead{padding-block:7px}#study h1{font-size:24px}#study .scene .tagline{padding-top:4px}
+#study .ledge{font-size:14px;padding-block:5px}#legend{margin-top:13px}#colors button{padding-block:4px}#hint{display:none}
+}
+@media(max-width:1050px){#strip{font-size:16px;gap:9px}#strip button{padding:6px 8px}#strip #run{min-width:110px;font-size:17px}#ticks span:nth-child(even){display:none}#clock{min-width:64px}#lens{gap:2px}}
+@media(max-width:760px){
+#strip{display:grid;grid-template-columns:auto auto 1fr auto;gap:3px 6px;padding:0 9px 7px}
+#caption{font-size:16px;line-height:1.45;min-height:4.65em;padding:3px 10px}
+#track{grid-area:1/1/2/4}#clock{grid-area:1/4}
+#strip button,#strip #voice,#strip #run{min-width:0;font-size:15px;padding:5px 6px;min-height:36px}
+#lens{grid-area:2/4}#lens button{min-width:32px!important}
+#ticks{display:none}#network #left{padding:0;background:transparent}
+#study .pan{min-height:0;display:flex;overflow:auto}
+#study .pan .intro{margin:6px auto;width:96%}#study .intro p,.door,.intro .eyebrow{display:none}
+#study .byline{margin:5px 0;justify-content:space-between;font-size:16px}
+#study .intro h1{font-size:27px}
+#study .livecount{margin:5px 0;font-size:14px}
+#study .pan .surface{flex:1;min-height:200px}
+#study .scene .surface{height:43dvh;min-height:260px}
+}
+
+#study .rail .verdict{color:#ffdaaa;font-size:19px;line-height:1.58;margin:0 0 17px;padding-bottom:14px;border-bottom:1px solid var(--line)} #study .scene .tagline select[aria-label=补充材料]{margin-left:auto;font-size:15px} #study .scene .tagline #options:empty{display:none}

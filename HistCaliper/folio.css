@@ -1,0 +1,49 @@
+:root{color-scheme:dark;--bg:#07131f;--paper:#091825;--ink:#f1efe6;--mut:#abc1ce;--line:#273c4b;--blue:#f5be7c;--sea:#8dd9ed}
+body,#study,header,footer{background:var(--bg);color:var(--ink)}
+#study{--paper:var(--bg);--red:var(--blue);--cyan:var(--sea)}
+header,footer,.stHead,#study .stfoot,.rail,#study .pick,#study .trailitem,.row,.action,#field,.brand i,#q,.rlist button,#study select,#study input,#study .plain,#study .chrome button,#tools,#tools button,#drawer,#stats,#langs button,#pair select,#ec,dialog,#left input{border-color:var(--line)!important}
+header{padding:0 2.5%;background:#081624}nav{gap:clamp(13px,1.55vw,36px)}nav .on:after{height:2px}.brand i,#stats,.tag,#study .lite,.stHead p,.smallbar,.rail small,#study label,#study .ledge,#study .stfoot,.rail details,footer,.row small,#colors small,#help,#bar,#langs,#pair .note,.minor,.note,#study .key{color:var(--mut)}
+#study .stfoot{min-height:48px}.stHead{padding:17px 2.6%}.stHead p{font-size:16px;max-width:min(62vw,900px)}
+#study h1{font-size:clamp(24px,2.05vw,37px);font-weight:500}
+#study h2,h2{font-size:23px;font-weight:500}
+#study .rail,#drawer,#results,dialog,#study #hint2,#status,#tip,#hint2,#tools,#study .plain,#study .chrome button,#field,select,option,#study .lead{background:#0c1c29;color:var(--ink)}
+#study .rail{background:#0a1926;border:none;border-right:1px solid var(--line);padding:21px clamp(16px,2vw,36px) 40px;line-height:1.55}
+.stpane{grid-template-columns:clamp(325px,26.5vw,470px) minmax(0,1fr)}.rail{grid-area:1/1}.scene{grid-area:1/2;background:radial-gradient(ellipse at 53% 46%,#10243475,transparent 74%)}
+.rail input,#drawer input,#local{background:#07131f!important;border:1px solid #364955!important;padding:8px}
+#study select,select{background-color:#0c1c29;background-image:linear-gradient(45deg,transparent 50%,#b6c9d7 50%),linear-gradient(135deg,#b6c9d7 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+#study .active,#study .stlink,#study .kicker,#study button:hover,#langs .on,#plangs .on,#stats b,.action:hover,footer button:hover{color:var(--blue)}
+#study .pick.active,#study .trailitem.active,.row:hover,#study .chip,.row.on{background:#152d3b;color:var(--ink)}#study .chip{color:#acdcec}
+#study .play{background:#e2b983;border:1px solid #e2b983;color:#07131f}#study .play:hover{background:#f8ce9f;color:#07131f}
+#study .plain,#study .play,#study .chrome button,#study select,#study input{border-radius:2px}
+#study input[type=range],#bar input{accent-color:#f3be81}
+#study .lead{text-align:left;line-height:1.6;font-size:clamp(16px,1.35vw,22px);background:#0b1a27}
+#study .sep{background:var(--line)}#study .rail .kicker,.eyebrow{letter-spacing:.12em;font-size:14px;color:var(--blue)}
+#study .rail h3{margin-top:18px}#study blockquote,.source blockquote{color:#ffe2b4;font-size:18px;margin:8px 0 12px;line-height:1.7;overflow-wrap:anywhere}
+#study .surface canvas{cursor:crosshair}#study .key{gap:10px}
+#study .rail .source,#drawer .source,.source{margin:15px 0 18px}#study .rail .source p{margin:3px 0;font-size:15px;color:var(--mut)}
+#study .pick:hover,.rail .trailitem:hover{background:#102634}input::placeholder{color:#9eb6c4}
+#study .switches button{font-size:17px}.switches button.active{background:#ffbd7310}#study .switches button.active{color:#ffcc91}
+#study .switches button:nth-child(2).lat.active{color:#88d8ee;border-color:var(--sea);background:#88d8ee10}
+#study .rail summary{color:var(--sea);font-size:16px}
+#study .rail .fline{gap:12px}#study .stfoot button{white-space:normal}
+#study .scene .tagline{padding-top:10px}#drawer,#results,dialog,#tip{box-shadow:0 18px 60px #02070ea1}#drawer{width:min(450px,96vw)}#tools button{background:var(--paper)}#network{background:radial-gradient(ellipse at 64% 43%,#112939,transparent 62%)}
+#study .filters select{max-width:min(15vw,176px)}
+#study .filters #y0,#study .filters #y1{max-width:92px}#study .filters #bkSel{max-width:min(18vw,220px)}
+#study .filters{gap:9px}#study .rail .trailstep{align-items:stretch}#study .rail .trailstep span{align-self:center}
+#study .pan{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 70% 47%,#0c2030,transparent 67%)}
+.pan .surface{position:absolute;inset:0}.pan canvas{cursor:grab!important}.pan .intro{position:relative;margin:auto 0 auto 5%;max-width:38%;width:510px;pointer-events:none;text-shadow:0 2px 12px #04121d}
+#study .intro h1{font-size:clamp(40px,4.25vw,86px);letter-spacing:.09em;margin:16px 0;line-height:1.3;font-weight:500}
+#study .intro p{font-size:clamp(17px,1.26vw,24px);color:#c6d7dc;line-height:1.95;max-width:22em}
+#study .intro .eyebrow{letter-spacing:.2em;font-size:16px}.intro .door{width:min(98%,385px);pointer-events:auto;margin-top:clamp(20px,4vh,60px)}
+.door button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:11px;padding:clamp(10px,1.7vh,23px) 0;border-top:1px solid #85a5b633;text-align:left;font-size:clamp(18px,1.55vw,28px);letter-spacing:.06em}
+.door small{font-size:16px;color:#b7cbd3;letter-spacing:.02em}.door button:last-child{border-bottom:1px solid #85a5b633}.door button:hover small{color:var(--blue)}
+.yearline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4vw;padding:16px 5% 20px;border-top:1px solid var(--line)}
+.yearline input{width:100%;height:14px;margin:0}.yearline .dates{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-top:5px}.yearline output{font-size:21px;min-width:88px;text-align:right}
+#study .pan .placard{position:absolute;right:3%;bottom:2%;font-size:14px;color:#a2b7c3;pointer-events:none}
+footer{font-size:14px;height:35px;padding:0 2.5%}
+#study .livecount{font-size:16px;color:#bfd5da;margin:16px 0}#study .livecount span{display:inline-block;white-space:nowrap;margin-right:16px}
+#study .rail .quote{font-size:17px;color:#f2cc9d}.cardinal{color:var(--sea)}
+@media(max-width:1190px){nav{gap:1.3vw}.brand i{display:none}.stHead p{max-width:50vw}#study .switches button{font-size:16px;padding:7px 9px}.stpane{grid-template-columns:305px minmax(0,1fr)}#study .rail{padding:15px 18px 25px}.door small{font-size:14px}}
+@media(max-width:970px){nav{gap:18px}.stpane{grid-template-columns:278px minmax(0,1fr)}.door small{display:none}#study .rail{padding:14px}.intro .door{max-width:14em}.stHead p{display:block;max-width:100%}}
+@media(max-width:760px){#study .pan{min-height:calc(100dvh - 150px);display:block}.pan .surface{position:relative;height:44vh;min-height:310px}.pan .intro{max-width:90%;width:auto;margin:20px 5% 0}.pan{display:flex!important;flex-direction:column!important}.pan .surface{order:2;inset:auto}.pan .intro{order:1}.door small{display:block}.intro .door{margin-top:12px;width:100%}#study .intro h1{font-size:34px;margin:7px 0}#study .intro p{font-size:16px}#study .intro .eyebrow{font-size:14px}#study .pan .placard{display:none}.yearline{gap:9px;padding:12px}.yearline .dates span:nth-child(even){display:none}.yearline output{font-size:16px;min-width:65px}.stpane{display:flex;flex-direction:column}.stpane .rail{order:2}.scene{flex:none}#study .rail{border-top:1px solid var(--line)}#study .filters select,#study .filters #bkSel{max-width:42vw}.stHead{padding:12px!important}.stHead p{font-size:14px}.stHead .groupCtl{max-width:100%}#study .lead{font-size:16px}.switches{gap:2px}#study .switches button{font-size:15px;padding:7px}#study .stfoot{font-size:14px}.tagline .smallbar{gap:6px}.smallbar select{max-width:30vw!important}#study .rail .scrollbox{max-height:none}}
+
