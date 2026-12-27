@@ -107,7 +107,7 @@ function skyList(){
  let o=skyO,k=o.sel,a=o.axes[k],q=$('skQ').value.toLowerCase(),data=o.data,link=id=>`inspectIdea(${id})`,match=id=>data[id][2]>=0&&o.dates[0][id]<=o.year&&data[id][0].toLowerCase().includes(q)
  $('excerpt').innerHTML='';let top=$('skTop'),list=$('skList'),out=[];list.innerHTML=''
  if(!a){
- top.innerHTML=`<div class="kicker">${languages[o.j]} · AAAI published study</div><h2>${o.cluster?'Cluster index':'Community index'}</h2><p class="lite">${o.cluster?'K-means groups claims by meaning. Select a cluster to see its number and examples.':o.acl?'Earlier grouping with ties from the published graph.':'Ranked by total entities. Counts show ideas. Names reflect prominent figures and works.'}</p>`
+ top.innerHTML=`<div class="kicker">${languages[o.j]} · AAAI 2027</div><h2>${o.cluster?'Cluster index':'Community index'}</h2><p class="lite">${o.cluster?'K-means groups claims by meaning. Select a cluster to see its number and examples.':o.acl?'Earlier grouping with ties from the published graph.':'Ranked by total entities. Counts show ideas. Names reflect prominent figures and works.'}</p>`
  for(let v of o.axes.slice(0,o.cap)){if(!v.nodes.length||!v.n)continue;let n=v.nodes.find(id=>q&&match(id))
  if(n!=null||o.names[v.k].toLowerCase().includes(q)||v.stat.join(' ').toLowerCase().includes(q))
  out.push(pickrow('skySelect('+v.k+')',`<i style="background:${v.color}"></i>${o.names[v.k]}${n!=null?'<br><small>'+esc(span(data[n][0],20))+'</small>':''}`,num(v.n)))}
@@ -177,9 +177,9 @@ function skFrame(g,w,h,t){
 
 
 function skyControls(j){
- let f=(n,a,id)=>`<select aria-label="${n}" id="${id}"><option value="-1">${j?'All ':'All'}${n}</option>${a.map(([i,s])=>`<option value="${i}">${esc(s)}</option>`).join('')}</select>`
+ let f=(n,a,id)=>`<select aria-label="${n}" id="${id}"><option value="-1">All ${n.toLowerCase()}s</option>${a.map(([i,s])=>`<option value="${i}">${esc(s)}</option>`).join('')}</select>`
  let years=Array.from({length:15},(_,i)=>i*200-800)
- return `<div class="fline filters">${f(j?'Clusters':'Cluster',cNames[j].map((s,i)=>[i,i+' · '+s]),'cluSel')}${f(j?'Domains':'Subject',(j?enDomain:domains).map((s,i)=>[i,s]),'dmSel')}${f(j?'Works':'Work',booksW[j].map((v,i)=>[i,v[1]]).sort((a,b)=>a[1].localeCompare(b[1],'zh')),'bkSel')}<div>${['y0','y1'].map((id,k)=>`<select id="${id}" aria-label="${k?'End year (exclusive)':'Start year'}">${years.map(y=>`<option value="${y}" ${k&&y===2000?'selected':''}>${j?(y<0?-y+' BCE':y||'CE'):yr(y)}</option>`).join('')}</select>`).join(j?' – ':' to ')}</div></div>`
+ return `<div class="fline filters">${f('Cluster',cNames[j].map((s,i)=>[i,i+' · '+s]),'cluSel')}${f('Subject',(j?enDomain:domains).map((s,i)=>[i,s]),'dmSel')}${f('Work',booksW[j].map((v,i)=>[i,v[1]]).sort((a,b)=>a[1].localeCompare(b[1],'zh')),'bkSel')}<div>${['y0','y1'].map((id,k)=>`<select id="${id}" aria-label="${k?'End year (exclusive)':'Start year'}">${years.map(y=>`<option value="${y}" ${k&&y===2000?'selected':''}>${yr(y)}</option>`).join('')}</select>`).join(' to ')}</div></div>`
 }
 function setupCloud(){
  const o=skyO;o.born=performance.now()
