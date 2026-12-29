@@ -21,7 +21,7 @@ async function argDetail(r){
  let [k,w,ch,id,,x,y,t]=raw.find(v=>v[4]===r),b=booksW[1][w]
  panel(argDetail,[r],`<h2>${r===42809?'彼特拉克的论证':'论证记录 '+r}</h2><p>${b[0]} CE　${esc(b[1])}<br>${esc(b[2])}</p>
  ${r===42809?'<p>彼特拉克引了贺拉斯的诗。人们称呼一件事物的方式会变，那件事物本身却可以保持原样。</p>':''}
- ${pickrow('linkEntry(1,'+x+')',esc(d[x][0]))}<p>${t||'相关'}</p>${pickrow('linkEntry(1,'+y+')',esc(d[y][0]))}
+ ${pickrow('linkEntry(1,'+x+')',esc(d[x][0]))}<p>${argumentLabel(t)||'相关'}</p>${pickrow('linkEntry(1,'+y+')',esc(d[y][0]))}
  <button class="action" onclick="tab(3,'la/${k}')">查看拉丁文谱系 ${k}</button><div id="argpos"></div>`)
  let m=drawer.querySelector(".minor");if(m)m.textContent="文脉星汉 · 拉丁文献";
 }

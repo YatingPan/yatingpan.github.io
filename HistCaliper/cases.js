@@ -68,14 +68,14 @@ function setEvidence(){
  return}
  if(i===1){
  if(k===0){legend.textContent='一个点代表一组相近的说法。越往右，最早和最晚的记载相隔越久。竖线标出每行的中位数。'
- b.innerHTML=`<div class="kicker">早期与后期</div><h2>一种说法流传了多久？</h2><p>先秦的书里有个说法，到了宋代还有人提起。两次记载相隔上千年，中间未必代代都有记录。我们按最早见到它的年份，分成早、晚两组。</p><p>金色是早期，蓝色是后期。竖线大致标出经过多少年，还有一半说法能在书里找到。以公元前 200 年为界，中文两组分别是 1,931 年和 584 年。</p><p>图中以公元前 ${flag?100:200} 年为界，中文两组相差 ${flag?'1,355':'1,347'} 年，拉丁文相差 ${flag?'20':'75'} 年。把分界从前 200 年移到前 100 年，拉丁文早期组便从 2 组增至 20 组。</p><p class="lite">最后一个时段仍有记载的说法，实际可能延续得更久。部分拉丁文译作按底本年代排列。</p>`
+ b.innerHTML=`<div class="kicker">早期与后期</div><h2>一种说法流传了多久？</h2><p>先秦的书里有个说法，到了宋代还有人提起。两次记载相隔上千年，中间未必代代都有记录。我们按最早见到它的年份，分成早、晚两组。</p><p>金色是早期，蓝色是后期。竖线大致标出经过多少年，还有一半说法能在书里找到。按原来的公元前 200 年分界，中文两组分别是 1,931 年和 584 年。</p><p>图中以公元前 ${flag?100:200} 年为界，中文两组相差 ${flag?'1,355':'1,347'} 年，拉丁文相差 ${flag?'20':'75'} 年。把分界从前 200 年移到前 100 年，拉丁文早期组便从 2 组增至 20 组。</p><p class="lite">最后一个时段仍有记载的说法，实际可能延续得更久。部分拉丁文译作按底本年代排列。</p>`
  $('conclusion').textContent=flag?'把分界往后挪一百年，拉丁文早期的说法从 2 组增至 20 组，两组相差的年数从 75 年缩到 20 年。中文两组依然相差一千多年。':lessons[1][0]}
  else{legend.textContent='一个点代表两部书。横着看，两书相隔多少年。竖着看，两书各抽一条思想，恰好同类的机会有多大。'
  b.innerHTML='<h2>成书越早，后人就越常谈起吗？</h2><p>成书早，留给后人读它的时间自然长。我们给每部书划出同样一段时间，只找晚了至少 200 年、不到 600 年的其他作者的书。</p><p>假如从两部书里各抽一条思想，恰好抽到同一类的机会有多大？把每部书和后作比较的结果取平均，再比较轴心时代和随后六百年的书。早期组略高，中文高 0.80 个百分点，拉丁文高 0.34 个百分点。</p><div id="pairread"></div>';lookPairs(flag)}
  return}
  if(k===0){
  legend.textContent='色带越宽，论证记录越多。点开色带或书名，可以查到哪种说法用在了哪部书里。'
- b.innerHTML=`<div class="kicker">文艺复兴</div><h2>古人的话，后来怎样用？</h2><p>一组说法要算进来，既要在公元前 100 年到公元 100 年间有记载，又要有人在所比较的时期用它来支持、阐发、限定或反驳一个观点。</p><button class="stlink" onclick="argDetail(42809)">彼特拉克为什么要引贺拉斯的诗？</button><h3>图里的 47 和 22 从哪来？</h3><p>1050 至 1250 年间，91 组说法里有 26 组符合条件。1350 至 1525 年间，21 组里有 9 组。同一组说法能用在几处论证里，所以图里分别有 47 条和 22 条记录。</p>`}
+ b.innerHTML=`<div class="kicker">文艺复兴</div><h2>古人的话，后来怎样用？</h2><p>怎样看出古典思想参与了后人的论证？我们找出公元前 100 年到公元 100 年间已有记载的说法，看后人有没有拿它作依据，或是加以阐发、限定和反驳。</p><button class="stlink" onclick="argDetail(42809)">彼特拉克为什么要引贺拉斯的诗？</button><h3>图里的 47 和 22 从哪来？</h3><p>1050 至 1250 年间，91 组说法里有 26 组符合条件。1350 至 1525 年间，21 组里有 9 组。同一组说法能用在几处论证里，所以图里分别有 47 条和 22 条记录。</p>`}
  else{legend.textContent='一个圆点代表一部书。亮点表示书里把某个见解和一位古典作者联系了起来。'
  b.innerHTML='<h2>书里提到了谁？</h2><p>十二世纪前后有 88 部书，其中 19 部把见解与古典作者联系起来，占 21.6%。十五世纪前后有 34 部，其中 11 部有这样的记载，占 32.4%。点开亮点，就能看到作者的名字。作者可以转述前人的看法，也可以直接引用。仅凭名字和见解一起出现，还分不清这两种情形。</p>'
  for(let [k,p] of ['long12','long15'].entries()){let C=T[1][3][p];b.innerHTML+='<h3>'+te[k]+'</h3>'+C.author_works.map(w=>pickrow('readAuthor('+w+')',esc(booksW[1][w][1]),booksW[1][w][0])).join('')}}
@@ -84,7 +84,7 @@ function chooseRow(r){
  let {i,k}=hist,j=r.j;hist.chosen=r;hist.dirty=true
  let eligible=r.vis.filter(v=>v[0]<hist.maxYear)
  if(i===0&&k===1){let C=T[0][3].Tang.reactivated.includes(r.id)?T[0][3].Tang:T[0][3].Song;eligible=[eligible.filter(v=>v[0]<C.start).at(-1),...eligible.filter(v=>v[0]>=C.start&&v[0]<C.stop)].filter(Boolean)}
- let d=i===2?hist.rows.filter(a=>a[1]===r.id).map(a=>pickrow('argDetail('+a[5]+')',a[8]+' · '+a[5],esc(booksW[1][a[2]][1]))).join(''):''
+ let d=i===2?hist.rows.filter(a=>a[1]===r.id).map(a=>pickrow('argDetail('+a[5]+')',argumentLabel(a[8])+' · '+a[5],esc(booksW[1][a[2]][1]))).join(''):''
  note(`<div class="kicker">${j?'拉丁文谱系　':'中文谱系　'}${r.id}</div><h2>${esc(i===2?r.v[0].idea:r.n)}</h2>${d}${eligible.map(v=>{
  return `<h3>${j&&v[0]<0?-v[0]+' BCE':yr(v[0])}　${esc(v[1])}</h3><small>${esc(v[2])}</small><p class="quote">${esc(v[7][0].idea)}</p>`
  }).join('')}<button class="stlink" onclick="tab(3,'${langs[j]}/${r.id}')">${j?'沿着年代读下去':'按文献逐站阅读'}</button><div class="sep"></div>`)
@@ -180,6 +180,10 @@ function pairedBooks(g,w,H,f,t){
  orb(g,x,Y,2.9,col+'a0');target(x,Y,4,4,W[a][1]+' · '+W[b][1]+'　'+v.toFixed(2)+'%',()=>note('<h2>'+v.toFixed(2)+'%</h2>'+[a,b].map(i=>'<p>'+yr(W[i][0])+' 年　'+esc(W[i][1])+'<br>'+esc(W[i][2])+'</p>').join('')))}
  rule(g,u,y(s.S_pct),u+M,y(s.S_pct),col,1.25)
  }}
+// Chinese display labels only. The source relation keys also control the flow grouping.
+function argumentLabel(key){
+ return ({grounds:'提供依据',elaborates:'阐发',qualifies:'限定',opposes:'反驳'})[key]||key
+}
 function argumentFlow(g,w,H,f,t){
  let h=hist,rows=h.rows,roles=['grounds','elaborates','qualifies','opposes'],ids=[...new Set(rows.map(v=>v[2]))].sort((a,b)=>booksW[1][a][0]-booksW[1][b][0]),x0=w<600?55:132,x2=w-(w<600?94:Math.min(w*.32,290)),x1=(x0+x2)*.5
  let z=(H-62-ids.length*6)/rows.length
@@ -188,7 +192,7 @@ function argumentFlow(g,w,H,f,t){
  return L.map(v=>{let rr=rows.filter(a=>a[idx]===v),r={v,y,h:rr.length*z,t:y,b:y,rr};y+=r.h+space;return r})}
  let A=Y([0,1],0,30),B=Y(roles,8,24),C=Y(ids,2,6)
  function show(rr,title){
- note(`<h2>${esc(title)}</h2><p>${rr.length} 条记录，涉及 ${new Set(rr.map(v=>v[1])).size} 组说法</p>`+rr.map(v=>pickrow('argDetail('+v[5]+')',esc(tracks[1][v[1]].v[0].idea)+'<br><small>'+esc(booksW[1][v[2]][1])+' · '+v[8]+'</small>',v[5])).join(''))
+ note(`<h2>${esc(title)}</h2><p>${rr.length} 条记录，涉及 ${new Set(rr.map(v=>v[1])).size} 组说法</p>`+rr.map(v=>pickrow('argDetail('+v[5]+')',esc(tracks[1][v[1]].v[0].idea)+'<br><small>'+esc(booksW[1][v[2]][1])+' · '+argumentLabel(v[8])+'</small>',v[5])).join(''))
  }
  function stream(a,b,x,u,list,col,title){
  if(!list.length)return
@@ -199,11 +203,11 @@ function argumentFlow(g,w,H,f,t){
  if(!reduced)orb(g,x+(u-x)*p,y+d*.5+(v-y)*p*p*(3-2*p),1.8,ink)
  h.paths.push({x,u,y:y+d/2,v:v+d/2,d:Math.max(3,d/2),s:title+' · '+list.length,fn:()=>show(list,title)})
  }
- for(let a of A)for(let b of B)stream(a,b,x0,x1,a.rr.filter(v=>v[8]===b.v),tints[a.v],te[a.v]+' · '+b.v)
- for(let b of B)for(let c of C)stream(b,c,x1,x2,c.rr.filter(v=>v[8]===b.v),['#7cd8c0','#a5b8ef','#f3c379','#ee8b87'][roles.indexOf(b.v)],b.v+' · '+booksW[1][c.v][1])
+ for(let a of A)for(let b of B)stream(a,b,x0,x1,a.rr.filter(v=>v[8]===b.v),tints[a.v],te[a.v]+' · '+argumentLabel(b.v))
+ for(let b of B)for(let c of C)stream(b,c,x1,x2,c.rr.filter(v=>v[8]===b.v),['#7cd8c0','#a5b8ef','#f3c379','#ee8b87'][roles.indexOf(b.v)],argumentLabel(b.v)+' · '+booksW[1][c.v][1])
  for(let [i,L] of [A,B,C].entries()){let x=[x0,x1,x2][i]
  txt(g,['时期','如何论证','著作'][i],x,17,ink,15,'center')
- for(let a of L){let y=a.y+a.h/2,s=[periodTags[a.v],a.v,booksW[1][a.v]?.[1]][i],col=i===0?tints[a.v]:i===1?ink:tints[a.rr[0][0]]
+ for(let a of L){let y=a.y+a.h/2,s=[periodTags[a.v],argumentLabel(a.v),booksW[1][a.v]?.[1]][i],col=i===0?tints[a.v]:i===1?ink:tints[a.rr[0][0]]
  g.fillStyle=col;g.fillRect(x-3,a.y,6,a.h)
  if(i===0){writeGlow(g,w<600?(a.v?'15世纪':'12世纪'):s,x-11,y-12,col,15,'right');txt(g,a.rr.length+'',x-12,y+10,ink,16,'right')}
  if(i===1)writeGlow(g,s+' '+a.rr.length,x,y,ink,w<600?12:16,'center')
