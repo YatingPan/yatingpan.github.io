@@ -17,7 +17,7 @@ function msg(s){$('status').textContent=s;$('status').hidden=!s}
 function error(){msg('数据加载中断，请点击重试');$('status').style.pointerEvents='auto';$('status').onclick=()=>location.reload()}
 async function language(l,then){activePair=null;
  let n=++serial;lang=l;stop();closeP();group=focus=hover=-1;scale=1;ox=oy=0;lim=$('level').value=1;lim=1;cloud=[];B=[];D=[];E=[];points=[];labels=[];cache={};$('q').value='';$('results').hidden=true
- el('#langs button').forEach((v,i)=>v.classList.toggle('on',i===+(l==='la')));msg('正在展开图谱…')
+ el('#langs button').forEach((v,i)=>v.classList.toggle('on',i===+(l==='la')));msg('正在展开典籍网络')
  try{
  dataPromise=record(l+'index');let r=await record(l+'books');if(n!==serial)return;[B,E]=r;
  $('stats').textContent=B.length+' 种文献　'+(l==='zh'?'141,994':'143,227')+' 条思想'
@@ -162,13 +162,13 @@ async function detail(i,id,g){
 }
 function entity(i){
  let g=++openSerial;stop();let [n,t,b]=D[i]
- panel(entity,[i],'<h2>'+esc(n)+'</h2><div class="minor">'+fmt[t]+'　·　见于 '+b.length+' 种文献</div><div id="desc">载入出处…</div>')
+ panel(entity,[i],'<h2>'+esc(n)+'</h2><div class="minor">'+fmt[t]+'　·　见于 '+b.length+' 种文献</div><div id="desc">正在查找原文出处</div>')
  if(mode===0){focus=-1;draw();if(t===0){let p=cloud[B[b[0]][3]].find(t=>t[0]===i);if(p){let z=4;move(z,W*.44-(stage.x0+stage.w*p[2])*z,H*.45-(stage.y0+stage.h*p[3])*z)}}}
  detail(i,'desc',g);trailButton(i)
 }
 
 function search(){
- let s=$('q').value.trim().toLowerCase(),u=$('results');u.hidden=false;u.innerHTML='';if(!D.length){u.textContent='正在建立检索索引…';return}
+ let s=$('q').value.trim().toLowerCase(),u=$('results');u.hidden=false;u.innerHTML='';if(!D.length){u.textContent='正在准备检索目录';return}
  let bb=B.map((x,i)=>i).filter(i=>B[i].slice(0,2).join(' ').toLowerCase().includes(s))
  if(!s){u.innerHTML='<div class="minor">试读条目</div>'+D.map((_,i)=>i).filter(i=>D[i][1]===0).slice(0,4).map(i=>pick(i)).join('')+'<h3>全部书目</h3>';pager('results',bb.map(bbtn),30);return}
  let items=[];D.forEach(([x,t,b],i)=>{let v=x.toLowerCase();if(v.includes(s))items.push([i,(v===s?1e6:0)+b.length])});items.sort((a,b)=>b[1]-a[1])
@@ -185,7 +185,7 @@ function compare(a,b){activePair=[a,b];tab(1)}
 function pair(a,b){
  let near=E.filter(([i,j])=>i===a||j===a).map(([i,j])=>a===i?j:i);if(!near.includes(b))b=near[0]
  activePair=[a,b];let common=bookids[a].filter(i=>D[i][1]===0&&D[i][2].includes(b)).sort((i,j)=>D[j][2].length-D[i][2].length)
- window.sharedIdeas=common; $('pair').innerHTML='<div class="pairhdr"><h2>两部典籍，选列 '+common.length+' 条思想</h2><div id="plangs"></div></div><p class="note">左边选择起读的书，右边按共有思想数排序。点选中间的条目，可核对其出处。</p><div class="compare"><div class="flow"><div class="bands"><select aria-label="起读文献" onchange="pair(+this.value)">'+options(B.map((b,i)=>i).filter(i=>E.some(([a,b])=>a===i||b===i)),a)+'</select><select aria-label="对读文献" onchange="pair('+a+',+this.value)">'+options(near,b)+'</select></div><div id="ribbon"><svg id="paths" viewBox="0 0 1000 '+common.length*44+'" preserveAspectRatio="none" style="height:'+common.length*44+'px"></svg><div class="rlist">'+common.map((i,j)=>btn('readPair('+i+','+j+')',esc(D[i][0]))).join('')+'</div></div></div><div id="reading"></div></div>'
+ window.sharedIdeas=common; $('pair').innerHTML='<div class="pairhdr"><h2>两书对读，选出 '+common.length+' 条思想</h2><div id="plangs"></div></div><p class="note">在左边选一本书，右边会把和它共有思想最多的书排在前面。点开中间的一条说法，就能对照两书的出处。</p><div class="compare"><div class="flow"><div class="bands"><select aria-label="起读文献" onchange="pair(+this.value)">'+options(B.map((b,i)=>i).filter(i=>E.some(([a,b])=>a===i||b===i)),a)+'</select><select aria-label="对读文献" onchange="pair('+a+',+this.value)">'+options(near,b)+'</select></div><div id="ribbon"><svg id="paths" viewBox="0 0 1000 '+common.length*44+'" preserveAspectRatio="none" style="height:'+common.length*44+'px"></svg><div class="rlist">'+common.map((i,j)=>btn('readPair('+i+','+j+')',esc(D[i][0]))).join('')+'</div></div></div><div id="reading"></div></div>'
  $('plangs').innerHTML=['zh','la'].map((l,i)=>'<button class="'+(lang===l?'on':'')+'" onclick="switchPair(\''+l+'\')">'+(i?'拉丁文献':'中文典籍')+'</button>').join('　/　')
  $('paths').innerHTML=common.map((i,j)=>{let t=j*44+22,y=10+(j+.5)*Math.min(13,300/common.length);return '<g><path fill="none" stroke="'+color(a)+'" d="M0 '+y+' C130 '+y+' 93 '+t+' 248 '+t+'"/><path fill="none" stroke="'+color(b)+'" d="M1000 '+y+' C870 '+y+' 907 '+t+' 752 '+t+'"/></g>'}).join('')
  readPair(common[0],0)

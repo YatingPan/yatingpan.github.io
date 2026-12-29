@@ -3,7 +3,7 @@ let bookPass,cosmos,whoGraph
 const enDomain=['Ethics','Politics','Epistemology','Metaphysics','Religion','Natural science','Art','Education','Other']
 cNames[1]='Teaching|Food preparation|Legal objections|Seasons|Repentance|Honours|Religious deceit|Church unity|Faith|Church authority|Conspiracy|Stipulation|Prodigies|Providence|Victory|Selection|Happiness|Omens|Rhetoric|Liberty|Public worship|Restraint|Roman power|Restitution|Temperance|Possession|Cultivation|Redemption|Siege warfare|Love|Etymology|Legacies|Fortune|Oaths|Senate|Liability|Guilt|Pillage|Trinity|Civil war|Perception|God|Judgement|Kingship|Caesar|Piety|Tides|Children|Prohibitions|Torture|Animals|Immortality|Roman influence|Salvation|Peace|Poetry|Divine punishment|Corruption|Friendship|Clergy|Marriage|Deception|Luxury|Virtue'.split('|')
 groupNames[1]='Roman law|Imperial legislation|Christian theology|Greco-Roman myth|The Old Testament|Cicero|Greek philosophy|Caesar and the Republic|Punic wars|The Crusades|Seneca and ethics|Alexander|Imperial Rome|Classical poetry|Fathers of the Church|Kingship|Sulla|Roman comedy|Carolingian rule|Papal law'.split('|')
-const langTabs=(j,f)=>`<div class="switches"><button class="${j?'':'active'}" onclick="${f}(0)">中文典籍</button><button class="lat ${j?'active':''}" onclick="${f}(1)">Latin texts</button></div>`
+const langTabs=(j,f)=>`<div class="switches"><button class="${j?'':'active'}" onclick="${f}(0)">中文典籍</button><button class="lat ${j?'active':''}" onclick="${f}(1)">拉丁文献</button></div>`
 function glow(g,x,y,R,color,strength=.25){
  let a=g.createRadialGradient(x,y,0,x,y,R);a.addColorStop(0,color+Math.round(strength*255).toString(16).padStart(2,'0'));a.addColorStop(.37,color+Math.round(strength*82).toString(16).padStart(2,'0'));a.addColorStop(1,color+'00');g.fillStyle=a;g.fillRect(x-R,y-R,R*2,R*2)
 }
@@ -11,7 +11,7 @@ function writeGlow(g,s,x,y,c=ink,f=15,al='left'){
  g.save();g.font=`${f}px "Times New Roman",SimSun,"Noto Serif CJK SC",serif`;g.textAlign=al;g.textBaseline='middle';g.lineJoin='round';g.lineWidth=4.6;g.strokeStyle='#07131ff2';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y);g.restore()
 }
 async function panorama(turn){
- mount(`<div class="pan">${surface()}<div class="intro"><div class="eyebrow">AAAI 2027</div><h1>文脉星汉</h1><div class="englishName" lang="en">Constellations of Ideas</div><p>借助人工智能，从两千年中西典籍中<br>识别思想关联，追溯思想流变。</p><div class="livecount" id="totals">正在展开双语典籍…</div><div class="door"><button onclick="tab(4)">思想社群<small>哪些人物和思想相互关联？</small></button><button onclick="tab(5)">思想聚类<small>哪些表述有相近的含义？</small></button><button onclick="tab(3)">思想传承<small>同一主张如何被后人重述？</small></button></div></div><div class="credit"><div class="paperline"><a class="fulltitle" lang="en" href="https://arxiv.org/abs/2612.24578" target="_blank" rel="noopener">HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction</a><a class="readPaper" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.24578">阅读论文 ↗</a></div><div class="signature"><span>网站作者　潘娅婷</span><small>北京大学数字人文研究中心</small></div></div><div class="placard">每点一条思想　·　拖动旋转，点选进入相应语种的思想聚类</div></div>
+ mount(`<div class="pan">${surface()}<div class="intro"><div class="eyebrow">AAAI 2027</div><h1>文脉星汉</h1><div class="englishName" lang="en">Constellations of Ideas</div><p>用大语言模型读两千五百年的中西典籍，<br>看一种说法怎样传到后人笔下。</p><div class="livecount" id="totals">正在展开中西典籍</div><div class="door"><button onclick="tab(4)">思想社群<small>哪些人常在书里谈到同一个问题？</small></button><button onclick="tab(5)">思想聚类<small>相隔千年，哪些话说的是同一件事？</small></button><button onclick="tab(3)">思想传承<small>同一个主张，后人怎样重述？</small></button></div></div><div class="credit"><div class="paperline"><a class="fulltitle" lang="en" href="https://arxiv.org/abs/2612.24578" target="_blank" rel="noopener">HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction</a><a class="readPaper" target="_blank" rel="noopener" href="https://arxiv.org/pdf/2612.24578">阅读论文 ↗</a></div><div class="signature"><span>网站作者　潘娅婷</span><small>北京大学数字人文研究中心</small></div></div><div class="placard">每一点都是一条思想。拖动星图可以旋转，点开光点，就能读到意思相近的说法。</div></div>
  <div class="yearline"><button class="plain" id="eraPlay">按年代播放</button><div><input id="era" aria-label="截至分析年" type="range" min="-800" max="2000" value="2000"><div class="dates">${['前800','前400','公元之交','400','800','1200','1600','2000'].map(x=>'<span>'+x+'</span>').join('')}</div></div><output id="eray">全时段</output></div>`)
  let s=await Promise.all(langs.map(l=>record(l+'stars')));if(turn!==phase)return
  let sets=s.map(A=>{
@@ -59,8 +59,8 @@ async function panorama(turn){
  if(!m){let fade=g.createLinearGradient(w*.36,0,w*.56,0);fade.addColorStop(0,'#07131f');fade.addColorStop(.38,'#07131feb');fade.addColorStop(1,'#07131f00');g.fillStyle=fade;g.fillRect(0,0,w*.56,h)}
  for(let n of nodes){orb(g,n.x,n.y,2.7,ink);rule(g,n.x,n.y-3,n.x,n.y-16,tints[n.j]);writeGlow(g,n.s,n.x,n.y-24,ink,m?13:16,'center')}
  for(let j of [0,1]){let a=sets[j],x=clamp(a.cx+(j?.27:-.28)*L,m?57:w*.54,w-72),y=clamp(a.cy+(j?-.245:.25)*L,30,h-46)
- writeGlow(g,j?'Latin Corpus':'中文典籍',x,y,tints[j],m?16:20,'center')}
- if(dirty){$('eray').textContent=year>=2000?'全时段':yr(Math.floor(year))+' 年';$('totals').innerHTML=sets.map((a,j)=>`<span style="color:${tints[j]}">${j?'Latin':'中文'}　${num(a.count)}${j?' ideas':' 条思想'}</span>`).join('');dirty=false}
+ writeGlow(g,j?'拉丁文献':'中文典籍',x,y,tints[j],m?16:20,'center')}
+ if(dirty){$('eray').textContent=year>=2000?'全时段':yr(Math.floor(year))+' 年';$('totals').innerHTML=sets.map((a,j)=>`<span style="color:${tints[j]}">${j?'拉丁文':'中文'}　${num(a.count)}${j?' 条思想':' 条思想'}</span>`).join('');dirty=false}
  },20)
  cv.onwheel=e=>{e.preventDefault();magnify(e.deltaY<0?1.35:1/1.35)}
  cv.onpointerdown=e=>{down=[e.offsetX,e.offsetY];cv.setPointerCapture(e.pointerId);moved=false}
@@ -154,7 +154,7 @@ function manuscript(g,w,H,t,reset){
  o.dots=[]
  for(let t0 of new Set([r,o.hover])){let z=o.L.find(z=>z.r===t0);if(!z)continue;g.strokeStyle=tints[t0.j];g.lineWidth=2.3;thread(g,z,o.X,true,o,t)}
  g.restore()
- for(let j of [1,0]){let n=o.rows.filter(a=>a.j===j&&a.s<=o.year&&(!play||a.e>=o.year)).length;writeGlow(g,(j?'Latin':'中文')+'　'+n+' 条'+(play?'跨越此年':''),22,j?17:h-14,tints[j],15)}
+ for(let j of [1,0]){let n=o.rows.filter(a=>a.j===j&&a.s<=o.year&&(!play||a.e>=o.year)).length;writeGlow(g,(j?'拉丁文':'中文')+'　'+n+' 条'+(play?'跨越此年':''),22,j?17:h-14,tints[j],15)}
  if(play)rule(g,x,0,x,h,'#eed39f')
  if(r?.vis){rule(g,20,h+6,w-20,h+6);stations(g,w,H,t,r,o)}
  let text=r?.vis?gloss[langs[r.j]+r.id]?.[o.step]||r.vis[o.step][7].map(v=>v.idea).join(' · '):r?r.n+'　'+yr(r.s)+' 至 '+yr(r.e)+' 年':o.acl?'点选查看。':'每一跳连接相继出现的文献。点选弧线，查看书名、署名与代表性思想。'
@@ -169,15 +169,15 @@ async function inspectIdea(id,automatic=false){
  let b=await record(l+'books'),labels=await record(l+'index')
  if(o!==skyO||p!==u.p||u!==$('excerpt'))return
  if(!automatic)$('rail').scrollTop=0
- u.innerHTML=`<div class="kicker">${o.cluster?(j?'Cluster ':'思想聚类　'):(j?'Community ':'思想社群　')}${o.cluster?k:k+1}　·　${esc(o.names[k])}</div><h2>${esc(o.data[id][0])}</h2><p>${labels[q][2].slice(0,4).map(i=>esc(b[0][i][0])+'　'+esc(b[0][i][1])).join('<br>')}</p><button class="stlink" onclick="linkEntry(${j},${q})">${j?'Bibliography':'查看来源书目'}</button>　<button class="stlink" onclick="skySelect(${o.sel===k?-1:k})">${o.sel===k?(j?'Full view':'全图'):(j?'Isolate group':'展开本组')}</button><div class="sep"></div>`
+ u.innerHTML=`<div class="kicker">${o.cluster?(j?'思想聚类 ':'思想聚类　'):(j?'思想社群 ':'思想社群　')}${o.cluster?k:k+1}　·　${esc(o.names[k])}</div><h2>${esc(o.data[id][0])}</h2><p>${labels[q][2].slice(0,4).map(i=>esc(b[0][i][0])+'　'+esc(b[0][i][1])).join('<br>')}</p><button class="stlink" onclick="linkEntry(${j},${q})">${j?'查看来源书目':'查看来源书目'}</button>　<button class="stlink" onclick="skySelect(${o.sel===k?-1:k})">${o.sel===k?(j?'Full view':'全图'):(j?'Isolate group':'展开本组')}</button><div class="sep"></div>`
 }
 async function peoplePage(j,turn){
  let l=langs[j],[D,[A,S,R]]=await Promise.all([record(l+'index'),record(l+'people')]);if(turn!==phase)return
  let o=whoGraph={j,D,A,S,R,kind:0,focus:-1,zoom:1,angle:0,off:0,auto:!reduced,hit:[]}
- mount(head('人物网络','两人在哪些思想上留下共同的记录？',langTabs(j,'whoLang')+buttons(['共有思想','直接关联'],0,'whoKind'))+pane(
+ mount(head('人物网络','两个人相隔几百年，会谈到同一个问题吗？',langTabs(j,'whoLang')+buttons(['共有思想','直接关联'],0,'whoKind'))+pane(
  `<div class="tagline"><div id="pcount"></div><button class="plain" onclick="whoPick(-1)">全网</button></div>`+
  surface(`<div class="chrome"><button onclick="whoGraph.zoom*=1.3">＋</button><button onclick="whoGraph.zoom*=.78">−</button><button id="pturn" onclick="whoGraph.auto=!whoGraph.auto;this.textContent=whoGraph.auto?'暂停旋转':'旋转'">${o.auto?'暂停旋转':'旋转'}</button></div>`)+
- `<div class="ledge" id="whoNote"></div><div class="stfoot">点选人物以其为中心重排网络。滚轮缩放，拖动旋转。人名依图谱著录，保留异名和未具名角色。</div>`,
+ `<div class="ledge" id="whoNote"></div><div class="stfoot">点选人名，把他移到图中央。滚动缩放，拖动旋转。异名和未具名人物按原记录保留。</div>`,
  `<input type="search" id="personQ" placeholder="${j?'Find a name':'检索人名，如孔子、朱熹'}"><div id="whoResults"></div><div id="whoText"></div>`))
  $('personQ').oninput=e=>{let q=e.target.value.toLowerCase();$('whoResults').innerHTML=''
  if(q)pager('whoResults',o.order.filter(k=>D[k][0].toLowerCase().includes(q)).map(k=>pickrow('whoPick('+k+')',esc(D[k][0]),o.map.get(k).size+' 人')),8)}
@@ -222,7 +222,7 @@ function whoKind(k){
  let join=(x,y,v)=>{if(!o.map.has(x))o.map.set(x,new Map);let a=o.map.get(x);if(k){if(!a.has(y))a.set(y,[]);a.get(y).length+=v}else a.set(y,v)}
  for(let [x,y,v] of k?o.R:o.S){if(x!==y){join(x,y,v);join(y,x,v)}}
  o.order=[...o.map.keys()].sort((a,b)=>o.map.get(b).size-o.map.get(a).size)
- $('whoNote').textContent=k?'线表示两个人物条目间有直接记录。关系类型未标注，不能据此推定交往或师承。':'连线表示两人主张或转述过同一思想。线越粗，共有思想越多。全景保留每人权重最高的五条联系。'
+ $('whoNote').textContent=k?'书里直接把两人联系了起来，但没有标明是哪种关系。要判断他们是否相识、是否有师承，还得另查史料。':'连线表示两人都主张或转述过同一种说法。共同谈到的越多，线就越粗。全景只画出每个人最密切的五条联系。'
  el('.groupCtl .switches:last-child button').forEach((v,i)=>v.classList.toggle('active',i===k))
  whoPick(-1)
 }

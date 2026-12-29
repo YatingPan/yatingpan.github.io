@@ -1,5 +1,5 @@
 'use strict'
-const modes=['books','read','cases','timeline','communities','clusters','charts','home','people'],storeData={},study=$('study'),ink='#f3f0e4',coral='#ffbb74',blue='#7cd5ee',sage='#98d7bb',tints=[coral,blue],langs=['zh','la'],languages=['中文','Latin'],domains=['伦理','政治','认识论','形而上学','宗教','自然科学','艺术','教育','其他'],pal=['#306598','#c25537','#4d8e61','#b0902d','#965186','#368f99','#8d6651','#e49342','#98a2ad']
+const modes=['books','read','cases','timeline','communities','clusters','charts','home','people'],storeData={},study=$('study'),ink='#f3f0e4',coral='#ffbb74',blue='#7cd5ee',sage='#98d7bb',tints=[coral,blue],langs=['zh','la'],languages=['中文','拉丁文'],domains=['伦理','政治','认识论','形而上学','宗教','自然科学','艺术','教育','其他'],pal=['#306598','#c25537','#4d8e61','#b0902d','#965186','#368f99','#8d6651','#e49342','#98a2ad']
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),yr=x=>x<0?'前'+-x:x===0?'公元之交':String(x),keylist=(names,cs)=>'<div class="key">'+names.map((n,i)=>`<span><b style="background:${cs[i]}"></b>${n}</span>`).join('')+'</div>',buttons=(a,k,fn)=>'<div class="switches">'+a.map((n,i)=>`<button onclick="${fn}(${i})" class="${i===k?'active':''}">${n}</button>`).join('')+'</div>',pickrow=(fn,n,v='',a=false)=>`<button onclick="${fn}" class="pick ${a?'active':''}"><span>${n}</span><small>${v}</small></button>`,head=(name,note,ctl='')=>`<div class="stHead"><div><h1>${name}</h1><p>${note}</p></div><div class="groupCtl">${ctl}</div></div>`
 const record=k=>storeData[k]??=sceneData(k)
 async function sceneData(k){
@@ -57,7 +57,7 @@ function route(){let [k,...a]=location.hash.slice(1).split('/'),i=modes.indexOf(
  tab(i<0?7:i,a.join('/'),-1,[2,3,4,5].includes(i))}
 addEventListener('hashchange',route);addEventListener('DOMContentLoaded',route)
 
-const gloss={zh113:['《孟子》保留了陈相对许行的转述。相同规格的货物是否应该同价？孟子的反驳使这场争论流传下来。','朱熹注到这里，先点明这是陈相在转述许行，再解释按长短、轻重和大小定价的办法。','顾宪成把并耕与不二价放在一起批评。他担心，同价会抹去货物粗细好坏的差别。','到晚清，康有为在《孔子改制考》里又引了这场争论。布帛长短相同，价钱就该相近吗？'],la146:['瓦罗在《论拉丁语》中讨论词形的历史变动。这里是这组材料的首见。','贺拉斯在《诗艺》中谈词语的兴废。已经衰落的词，还会重新出现。','彼特拉克引述贺拉斯，再提出「言辞会变，事物依然」。引诗成为论证的一环。']}
+const gloss={zh113:['陈相向孟子转述许行的主张。布帛一样长，价钱就该差不多。孟子却问，货物各有好坏，怎能一样定价？','到了宋代，朱熹注到这一段，特意交代说话的是陈相。陈相这番话，讲的是怎样按长短、轻重和大小来定价。','明代的顾宪成把两件事放在一起批评。一件是君民一起耕田，一件是同样大小的货物不分好坏，都卖一个价。','到了晚清，康有为写《孔子改制考》，又引了这场辩论。两匹布一样长，价钱就该差不多吗？'],la146:['一个词，几百年后还会是原来的样子吗？沿着这条线往前找，最早能读到瓦罗在《论拉丁语》里谈词形的变化。','贺拉斯在《诗艺》里把词语比作树叶。老叶落下，新叶长出。有些早已不用的词，往后还会有人说起。','一千多年后，彼特拉克引了贺拉斯的诗。他想借这几句诗说明，称呼一件事物的词变了，事物本身却可以依旧。']}
 const loc=(j,c)=>langs[j].toUpperCase()+'-C'+String(c).padStart(5,'0')
 function toRows([W,raw,R],j){return raw.map(({lineage:id,first:s,last:e,witnesses:v,d,duration,censored},idx)=>{
  let by=new Map
@@ -72,7 +72,7 @@ function startTime(acl=0,j=0,id=113){
  let a=tracks
  tm={a,acl,density:!!acl,lang:0,years:0,domain:-1,sel:acl?null:a[j].find(r=>r.id===id)||a[j][0],step:0,hover:null,year:2000,playing:false,next:0,auto:false,scale:1,pivot:600}
  setRoute('timeline/'+(acl?'acl':langs[j]+'/'+tm.sel.id))
- mount(head('思想传承','点选弧线，按年代查看出处。相似的说法是否出于直接征引，还要核对上下文。',`<button class="play" id="tplay" onclick="playTime()">播放长卷</button>`)+pane(
+ mount(head('思想传承','点开一条弧线，沿着年代读下去。后人是否直接引用了前人的话，还要看原文的上下文。',`<button class="play" id="tplay" onclick="playTime()">播放长卷</button>`)+pane(
  `<div class="tagline">${keylist(['拉丁文','中文'],[blue,coral])}<div class="smallbar"><button class="stlink" id="density" onclick="toggleDensity()">${acl?"隐藏密度":"叠加密度"}</button><select id="tlang" aria-label="语种"><option>双语同轴</option><option>仅中文</option><option>仅拉丁文</option></select>${acl?'':`<select id="dom" aria-label="思想领域"><option>全部论题</option>${domains.map(x=>'<option>'+x+'</option>').join('')}</select>`}<select id="ts" aria-label="最小跨度"><option>不限跨度</option><option>跨越 500 年</option><option>跨越千年</option><option>跨越 1500 年</option></select></div></div>`+
  surface(`<div class="chrome"><button onclick="timeZoom(1.55)">＋</button><button onclick="timeZoom(.65)">−</button><button onclick="timeZoom(0)">全卷</button></div>`)+
  `<div class="lead" id="tlead"></div><div class="stfoot"><output id="tyear">2000 年</output><input type="range" min="-800" max="2000" step="1" value="2000" aria-label="时间游标" id="tc"><button class="plain" onclick="ty(2000);stopTime()">显示全时段</button></div>`,

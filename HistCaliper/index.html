@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="文脉星汉以人工智能识别中西典籍中的思想关联，呈现两千余年间思想的传承与演变。Explore Chinese and Latin intellectual history through the HistCaliper interactive atlas."><meta name="theme-color" content="#07131f"><title>文脉星汉 · Constellations of Ideas | HistCaliper</title>
-<link rel="stylesheet" href="atlas.css"><script defer src="atlas.js"></script><link rel="stylesheet" href="study.css"><script defer src="study.js"></script><script defer src="sky.js"></script><script defer src="plates.js"></script><link rel="stylesheet" href="folio.css"><script defer src="folio.js?v=3"></script><script defer src="cases.js"></script><link rel="stylesheet" href="play.css"><script defer src="play.js"></script><link rel="stylesheet" href="site.css?v=3"><link rel="alternate" hreflang="en" href="en/"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="借助大语言模型读两千五百年的中西典籍，追寻一种说法怎样传到后人笔下。Explore Chinese and Latin intellectual history through the HistCaliper interactive atlas."><meta name="theme-color" content="#07131f"><title>文脉星汉 · Constellations of Ideas | HistCaliper</title>
+<link rel="stylesheet" href="atlas.css"><script defer src="atlas.js?v=20261229"></script><link rel="stylesheet" href="study.css"><script defer src="study.js?v=20261229"></script><script defer src="sky.js?v=20261229"></script><script defer src="plates.js?v=20261229"></script><link rel="stylesheet" href="folio.css"><script defer src="folio.js?v=20261229"></script><script defer src="cases.js?v=20261229"></script><link rel="stylesheet" href="play.css"><script defer src="play.js?v=20261229"></script><link rel="stylesheet" href="site.css?v=3"><link rel="alternate" hreflang="en" href="en/"></head>
 <body>
 <header>
 <button class="brand" onclick="tab(7)" aria-label="返回首页"><svg viewBox="0 0 42 36" width="42" id="seal" fill="none" stroke="currentColor" stroke-width="1.25"></svg>文脉星汉 <i lang="en">Constellations of Ideas</i></button>
@@ -23,7 +23,7 @@
 <div id="help">滚轮缩放　·　拖动平移　·　点选典籍</div>
 </section>
 <section id="pair" hidden></section><section id="study" hidden></section>
-<aside id="drawer" hidden></aside><div id="status">正在展开图谱…</div>
+<aside id="drawer" hidden></aside><div id="status">正在展开思想星图</div>
 </main>
 <div id="deck"><div id="caption" role="status" aria-live="polite"></div><div id="strip">
 <button id="run" onclick="perform()" disabled>播放讲解</button>
@@ -35,14 +35,14 @@
 </div></div>
 <dialog id="paper"><button class="x" aria-label="关闭" onclick="paper.close()">×</button>
 <p>AAAI 2027　主会论文</p><h2 lang="en">HistCaliper: A Scholar-Calibrated LLM Framework for Quantitative Historical Analysis via Idea Graph Induction</h2>
-<p>潘娅婷、苏祺、王军</p><p>历史学者如何指导大语言模型辨认古籍中的思想，区分谁提出主张、谁转述、谁反驳？论文介绍思想图谱的构建方法，并以唐宋变革、轴心时代和文艺复兴为例，考察思想在后世的流传。</p>
+<p>潘娅婷、苏祺、王军</p><p>《孟子》里写下的主张，孟子自己也赞成吗？历史学者怎样教大语言模型辨认谁在主张、谁在转述、谁在反驳？这篇论文介绍了 HistCaliper 怎样从古籍里整理出一条条思想，又怎样循着这些线索，重读唐宋变革、轴心时代和文艺复兴。</p>
 <a href="https://arxiv.org/abs/2612.24578" target="_blank" rel="noopener">论文摘要</a>　　 <a href="https://arxiv.org/pdf/2612.24578" target="_blank" rel="noopener">阅读全文（PDF）</a>　 <a href="https://github.com/YatingPan/HistCaliper" target="_blank" rel="noopener">GitHub</a></dialog>
 <dialog id="about"><button class="x" onclick="about.close()" aria-label="关闭">×</button>
 <h2>文脉星汉</h2><button class="action" onclick="about.close();paper.showModal()">阅读论文</button><p>潘娅婷、苏祺、王军　北京大学</p>
-<p>Constellations of Ideas　·　从两千年中西典籍中识别思想关联，追溯思想流变。</p><h3>全景与人物</h3><p>全景以思想在本语料中的最早分析年依次点亮。两种语言的语义坐标分别投影，位置和倾角为分开展示而调整，不能据此判断跨语种相似度。人物网络用共同主张或转述的思想连接两人，另可查图谱中直接相连的人物。保留原有异名与角色项。社群按全期图谱分组，播放时按所属文献的最早分析年累积显示实体。连线须待关系和两端实体均有记录时才显示。思想聚类自所选文献中最早出现的年份起显示。</p><h3>谱系与年代</h3><p>定稿以至少三个思想、两位作者为条件，中文 274 条，拉丁文 525 条。长卷显示本语料首见、末见及各文献见证。弧线表示语义归组和时间跨度，每部书选列一条代表性表述。领域筛选按各谱系见证记录中出现最多的领域归类。</p><p>年代为研究分析年。部分译作采用底本年代，合订单元共用一个分析年，三项缺失值补定为 1250 年。文献署名与主张者分别说明。分期包含起年，不含止年。</p>
-<h3>社群与聚类</h3><p>定稿社群采用全期加权图的 Leiden 划分，前二十群按实体总数排列。节点按社群分区，群内采用原图二维坐标，第三轴按总连接数的对数展开，空间位置用于辨读。概念聚类按两语种分别训练的 BGE-M3 向量划分，各 64 簇。三维主成分投影仅供浏览。定稿社群名、簇名依代表条目拟定。</p>
-<h3>典籍网络</h3><p>每个大点是一部来源文献，大小反映所收思想数量。两部书共同出现在同一条思想的来源中，便有一条连线。连线的深浅随共有思想数变化。沿线的微光方便追踪联系，不表示传播方向。点击典籍可查看它与其他书共有的思想。</p>
-<p>布局以各书所收条目的重合程度为依据。计算时给思想较高权重，兼顾人物和著作条目，按余弦相似度经 t-SNE 投影，局部避让后按邻近位置分为七种颜色。图例以各组代表书目命名。颜色帮助辨读书群，论文的思想社群则由实体间的归属与论证关系识别。书目周围的细点表现各书所收思想的数量。放大后可点选其中的代表条目。图上距离不表示年代或地理距离。</p>
-<h3>数据与出处</h3><p>中文文献取自《中国学术名著提要》哲学卷所列的 243 部著作。拉丁文献来自拉丁文库，635 个收录单元按书名和作者拆为 739 条书目。两组分别计算，共有 285,221 条思想、76,369 个人物和著作条目、390,393 条关系，其中 48,990 条未定类型。</p>
-<p>图谱据潘娅婷、苏祺、王军的 HistCaliper 论文及 IdeaGraph-Silver 公开标注整理（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。网站将研究结果转为图形，坐标按显示精度取整。检索与对读列出所选条目，人物网络展示关联较多的人物。社群间连线宽度依据汇总数量，细线抽样显示。点选未附题名的光点可查看所在组的代表性论述。判断征引、师承或思想授受，仍须查考原典。</p></dialog>
+<p>Constellations of Ideas　·　同一个问题，古人怎样回答，后人又怎样重读？</p><h3>全景与人物</h3><p>每一点代表一条思想，按它最早见于所收典籍的年份点亮。中文和拉丁文各自排布。为了让两边都看得清，画面调整过位置和倾角。跨越两种语言的光点即使靠得很近，也不能据此判断意思相近。人物网络里，两个人都主张或转述过同一种说法，就有线相连。切换到“直接关联”，可以看书里直接联系起来的人物。异名和未具名的角色都按原记录保留。</p><h3>谱系与年代</h3><p>把不同时代意思相近的说法按年代串起来，就有了一条思想谱系。每条至少包括三条思想，涉及至少两位作者。中文有 274 条，拉丁文有 525 条。长卷标出最早和最晚的记载，每部书选出一种代表性表述。按领域查找时，以每条谱系里出现最多的领域为准。</p><p>图上采用研究分析年，方便把文献排在一条时间轴上。部分译作沿用底本年代，合编文献共用一个年份，三处缺失的年份统一补为公元 1250 年。分期包含起年，不含止年。书上的署名和提出主张的人可能不同。</p>
+<h3>社群与聚类</h3><p>哪些人物、著作和思想经常联系在一起？我们把主张、转述和反驳等关系放在一起，按联系的紧密程度划出社群（Leiden 算法）。社群按全部年代的记录划分，默认展示条目最多的二十个。播放时，人物、书和思想按最早的记录依次出现，等两端和联系都有了记载，线才亮起。哪些话意思相近？我们用 BGE-M3 比较说法的含义，用 K 均值法把中文和拉丁文思想各分为 64 类，按代表性条目命名。压到三维后，中文保留了原有差异的约 11.2%，拉丁文约 9.4%。颜色会重复使用，判断两条思想是否同类，请核对主题编号。</p>
+<h3>典籍网络</h3><p>每个大点代表一部书，收录的思想越多，点越大。两部书同是一条思想的出处，就有一条线相连。共同记下的思想越多，线越深。沿线移动的微光方便追踪联系，不能据此判断谁影响了谁。点开书名，可以查两部书共同谈过的思想。</p>
+<p>两部书放得多近，主要取决于它们共同记下的思想，也兼顾两书提到的人物和著作。我们用余弦相似度比较内容，再用 t-SNE 将书排到平面上，稍微错开重叠的点。七种颜色帮助辨认相邻的书，和思想社群的分法不同。细点表示每部书里的思想有多少，放大后可以点开其中的例子。图上距离与年代、地理位置无关。</p>
+<h3>数据与出处</h3><p>中文典籍取自《中国学术名著提要》哲学卷所列的 243 部著作。拉丁文献来自拉丁文库（The Latin Library），635 个收录单元按书名和作者拆为 739 条书目。两种语言分开整理，合计 285,221 条思想、76,369 个人物与著作条目、390,393 条关系，其中 48,990 条未标明关系类型。</p>
+<p>图谱据潘娅婷、苏祺、王军的 HistCaliper 论文及 IdeaGraph-Silver 公开标注整理（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）。网站按显示精度对坐标取整。检索与对读只列部分条目，人物网络主要展示联系较多的人。社群间的线宽按全部记录计算，细线只抽取一部分展示。点开没有题名的光点，可以读到这一组里的代表性说法。判断前后两人是否有征引、师承或思想授受，还得回到原典细读。</p></dialog>
 </body></html>

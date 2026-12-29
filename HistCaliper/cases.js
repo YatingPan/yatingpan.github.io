@@ -1,15 +1,15 @@
 'use strict'
 thesis[0]='唐宋变革论'
 const studyNames=[
- ['不同社群的联系','宋人重提旧说','经籍对读','历时比较'],
- ['思想流传多久','给每部书同样长的时间','文献追踪','历时比较'],
- ['Argument flows','Classical authors','Close reading','Over time']]
-const questions=['从唐到宋，不同思想社群的联系是否更密切？宋人是否更常重提久未见于文献的旧说？','在公元前 800 年至前 200 年间初见的思想，是否比后世初见的思想延续更久？','How did classical ideas enter new arguments during the Renaissance?']
+ ['社群之间的联系','旧说何时重现','唐宋经说对读','放回长时段看'],
+ ['思想延续了多久','用同一段时间比较','追踪早期说法','放回长时段看'],
+ ['古典思想怎样参与论证','追溯古典作者','彼特拉克与古典文献','放回长时段看']]
+const questions=['从唐到宋，不同思想社群之间的联系多了吗？哪些旧说又见于宋人的书里？','公元前 800 年到前 200 年间最早见于典籍的思想，比后来才出现的说法流传得更久吗？','欧洲学者很早就开始重读古书。到了文艺复兴时期，他们怎样借古人的话来论证自己的见解？']
 const lessons=[
- ['唐代每百条关系中约有 8 条跨越社群。到宋代，这一比例升至约 13 条。','唐代重现的谱系占 9.2%（9 / 98），宋代升至 20.4%（22 / 108）。两次记录之间至少隔了两个完整时段。','《狡童》是否讥刺国君？同一首诗在唐代经疏与宋代语录中引出不同的判断。','固定两百年为一期，观察前后变化。朝代边界与分期边界不同，具体唐宋差异见前两图。'],
- ['中文早期组的中位存续期长 1,347 年。拉丁文早期仅有两条谱系，分期稍有变动，结果就会改变。','让每部书都只与其后二百至不足六百年间的异作者著作比较。早期作品与后作的思想类别重合程度仍略高。','从一条思想的首次记录读起。各点代表不同文献，同一文献中可以出现多种表述。','上图看各期首见谱系的跨度，下图看同一观察期内的概念重现。年代越晚，能够观察的后世文献期越短。'],
- ['Classical ideas entered arguments in 26 of 91 active lineages (28.6%) in the long twelfth century, and 9 of 21 (42.9%) in the long fifteenth. The share rose as the count fell.','The share of works linking ideas to a named classical author rose from 19 of 88 (21.6%) to 11 of 34 (32.4%). An association alone does not establish direct quotation.','Petrarch quotes Horace on the return of fallen words. He then distinguishes changing words from the things that remain.','Each column covers 200 years. These windows differ from the historical periods compared in the main analysis.']]
-const te=['Long twelfth century','Long fifteenth century'],periodTags=['1050–1250','1350–1525']
+ ['唐代每百条联系中，约有 8 条跨越社群。到了宋代，约有 13 条。','唐代有记录的 98 组说法里，有 9 组是旧说重现，占 9.2%。宋代有 108 组，其中 22 组重现，占 20.4%。','《诗经》里的《狡童》讽刺的是郑昭公吗？唐代经疏和宋代语录给出了不同的回答。','亮色标出与唐宋重叠的时段。每列都是两百年，和朝代的起止并不重合。要直接比较两朝，可看前两幅图。'],
+ ['中文早期组的延续时间中位数比后期长 1,347 年。拉丁文早期只有两组说法，分界挪动一百年，结果就变了。','每部书只与其他作者在 200 年后、不满 600 年时写的书相比。早期著作与后作谈到同类思想的机会仍略高。','每行是一组相近的说法。点开一行，从留下最早记载的书读起。','上图看最早和最晚的记录相隔多久，下图看相隔同样久的两部书，谈到同类思想的机会有多大。'],
+ ['十二世纪前后，91 组说法里有 26 组用古典思想来论证，占 28.6%。十五世纪前后是 21 组中的 9 组，占 42.9%。','把见解与古典作者联系起来的书，前一时期有 19 部，占 88 部的 21.6%。后一时期有 11 部，占 34 部的 32.4%。','贺拉斯说，有些消失的词还会回来。彼特拉克借他的诗说明，词语会变，事物却可以依旧。','每列跨两百年。两张图分别统计说法和著作，起止年份也与前两幅图不同。']]
+const te=['十二世纪前后','十五世纪前后'],periodTags=['1050–1250','1350–1525']
 async function research(i,turn){
  let [data,raw]=i===1?[[],await Promise.all([record('zhpairs'),record('lapairs')])]:await Promise.all([record(i?'laindex':'zhindex'),record(i?'laargs':'zhchron')])
  if(turn!==phase)return
@@ -18,12 +18,12 @@ async function research(i,turn){
  let a=T[1][3][key];h.rows.push(...raw.filter(v=>a.argument.includes(v[0])&&a.works.includes(v[1])).map(v=>[p,...v]))}
  studyCase(0)
 }
-const verdicts=['宋代文献中，不同社群的联系更密切，久未见于记载的说法也更常被重提。','中文典籍中，轴心时代初见的思想流传更久。拉丁文早期样本少，结论仍待检验。','In the long fifteenth century, a larger share of lineages entered arguments, and a larger share of works named classical authors.']
+const verdicts=['一百条联系里，有多少条跨越了社群？这个比例从唐代的 7.5% 升至宋代的 13.1%。旧说重现的比例也从 9.2% 升至 20.4%。','在中文典籍里，早期的说法从初见到末见，往往相隔更久。给每部书同样长的观察时间，早期著作仍略占优势。拉丁文早期的材料太少。','借古典思想展开论证的说法，十二世纪前后有 26 组，十五世纪前后只有 9 组。可在当时有记载的说法中，它们所占的比例却从 28.6% 升至 42.9%。']
 function studyCase(k){
  let h=hist,{i}=h
  Object.assign(h,{k,flag:0,chosen:-1,hits:[],start:performance.now(),auto:false})
  let en=i===2,option=i===1&&k===0?buttons(['前 200 年','前 100 年'],0,'changeCut'):i===1&&k===1?langTabs(0,'changeCut'):''
- mount(head(thesis[i],questions[i],buttons(thesis,i,'changeCase'))+pane(`<div class="tagline">${buttons(studyNames[i].slice(0,2),k,'studyCase')}<select aria-label="补充材料" onchange="if(this.value)studyCase(+this.value)"><option value="">${i===2?'More evidence':'补充材料'}</option>${[2,3].map(n=>'<option value="'+n+'" '+(k===n?'selected':'')+'>'+studyNames[i][n]+'</option>').join('')}</select><div id="options">${option}</div></div>`+surface()+
+ mount(head(thesis[i],questions[i],buttons(thesis,i,'changeCase'))+pane(`<div class="tagline">${buttons(studyNames[i].slice(0,2),k,'studyCase')}<select aria-label="补充材料" onchange="if(this.value)studyCase(+this.value)"><option value="">${i===2?'补充材料':'补充材料'}</option>${[2,3].map(n=>'<option value="'+n+'" '+(k===n?'selected':'')+'>'+studyNames[i][n]+'</option>').join('')}</select><div id="options">${option}</div></div>`+surface()+
  `<div class="ledge" id="explain"></div><div class="lead" id="conclusion">${lessons[i][k]}</div>`,`<p class="verdict">${verdicts[i]}</p><div id="reading"></div><div id="basis"></div>`))
  setEvidence()
  let cv=canvasLoop((g,w,H,t,reset)=>{
@@ -48,36 +48,36 @@ function setEvidence(){
  let h=hist,{i,k,flag}=h,b=$('basis'),legend=$('explain')
  legend.textContent=''
  if(k===3){
- legend.textContent=i===2?'Select any period to inspect the corpus. Missing values are left blank.':'每列为两百年，标注时段中点。点选一列查看语料量和两项指标，空白表示该期没有可用记录。'
- b.innerHTML='<h2>'+(i===2?'Period comparison':'分期与样本')+'</h2><p>'+[ '把唐宋放回长时段中，可以观察跨社群联系是否持续增加。两图中着色较亮的是与唐宋相交的时间段。','上图比较首末记录的年差，下图比较异作者作品的思想构成。两图的分母分别为谱系与作品。','The panels measure different things. The first counts lineages that enter arguments. The second counts works connected with named classical authors.'][i]+'</p>';return
+ legend.textContent=i===2?'每列跨两百年，下方标的是中间年份。点一列就能看到收录了多少书。空白处没有足够的记录。':'每列跨两百年，下方标的是中间年份。点一列就能看到收录了多少书。空白处没有足够的记录。'
+ b.innerHTML='<h2>'+(i===2?'各时期收了多少书':'各时期收了多少书')+'</h2><p>'+[ '唐宋以前和以后，跨社群的联系也在增加吗？亮色标出与唐宋重叠的时段。每列跨两百年，和朝代的起止并不完全重合。','上图从一组说法最早的记载算到最晚的记载。越靠近收录年代的末尾，留给后人回应的时间就越短。下图给每部书同样长的时间，看后人谈到同类思想的机会有多大。','上图数的是有多少组说法借助古典思想来论证，下图数的是有多少部书把某个见解和一位古典作者联系起来。这里每列跨两百年，起止年份与前两幅图不同。'][i]+'</p>';return
  }
  if(k===2||i===0&&k===1){
  h.lines=i===0?(k===1?[...T[0][3].Tang.reactivated,...T[0][3].Song.reactivated]:[81,74,1,11,15,30,57,42]).map(id=>tracks[0][id]):i===1?[tracks[0][229],tracks[0][0],tracks[1][294],tracks[1][397],...[11,16,20,78,88,94,109,110,113,123,147,261].map(id=>tracks[0][id])]:[146,269,75,1,0,21,54,222].map(id=>tracks[1][id])
  if(i===2)h.lines=h.lines.filter(r=>h.rows.some(a=>a[1]===r.id))
  h.maxYear=i===0?1279:2000
- legend.textContent=i===2?'Select a lineage to inspect the source work and later argument. Dates are analytical dates.':'点选一行，左侧按年代展开思想、署名、典籍与思想。横轴按分析年排列。'
- if(i===0&&k===1)legend.textContent='金色九行是唐人重提的旧说，蓝色二十二行是宋人重提的旧说。每行从此前最后一次记载连到再次出现的文献。'
- b.innerHTML=i===0&&k===2?'<h3>唐宋经说对读</h3><p>选取唐宋两代均有记录的八条谱系，比较经疏、语录与诸家注解如何解释同一句话。署名和年代沿用书目分析单元。</p>':i===0?'<h3>宋人为何重读旧说？</h3><p>宋代学者讨论治国、修身，时常回到早期典籍中寻找依据。我们把两百年划为一期。一个说法连续两期或更久未见记载，后来又有人谈起，就算一次重提。</p><p>例如，汉代贾谊论“五饵”，到宋代《二程集》中又出现了这一说法。其间的空白只限于本次收录的文献。</p>':i===1?'<p class="lite">列出早期组全部 16 条谱系。两组文献的收录范围和著录年代各有差异。</p>':'<p>Each path groups ideas by meaning. Direct quotation requires textual evidence.</p>'
+ legend.textContent=i===2?'点开一行，看看后来的作者在哪部书里用到了古人的说法。年代按研究采用的年份排列。':'一行串起一组相近的说法，一个点代表一部书。点开一行，按年代读各书的记载。'
+ if(i===0&&k===1)legend.textContent='金色的 9 行是唐人重提的旧说，蓝色的 22 行是宋人重提的旧说。每行从上一次记载连到重提它的书。'
+ b.innerHTML=i===0&&k===2?'<h3>同一首诗，唐宋两种读法</h3><p>《狡童》写的是谁？把唐代经疏和宋人的解释放在一起，看看各自凭什么这样读。这八组说法在唐宋两代都有记载，署名和年代沿用书目记录。</p>':i===0?'<h3>隔了多久，才算重提旧说？</h3><p>汉代贾谊谈过招徕匈奴的“五饵”。翻到宋代的《二程集》，又能读到对这件事的议论。</p><p>我们把两百年算作一期。中间至少连续两整期没有记载，后来又出现，才算一次重现。唐代有记录的 98 组说法里有 9 组，宋代 108 组里有 22 组。中间的空白只说明这批书里没找到。</p>':i===1?'<p class="lite">以公元前 200 年为界，早期共有 16 组说法，中文 14 组，拉丁文 2 组。每行只列出这批书里查得到的记载。</p>':'<p>说法相近，未必就是后人读过前人的书。点开论证记录，可以继续核对出处。</p>'
  chooseRow(h.lines[i===0&&k===1?9:0]);return
  }
  if(!i){
- legend.textContent='图中为定稿前二十社群间的联系。两侧使用相同位置，连线越粗，关系越多。下方比例按全网计算。'
- b.innerHTML='<div class="kicker">从经疏到理学论辩</div><h2>哪些社群联系最密切？</h2><p>唐代前二十社群中，孔子与儒学、郑玄与经注两群间的关系最多。宋代居首的则是孔子与儒学、孟子与程学两群。</p><p class="lite">社群名是依据全期核心条目拟定的简称。连线统计文献里的关系，不能据此认定两位人物当面交往。</p>'
+ legend.textContent='两幅图里，同一社群的位置不变。线越粗，联系越多。图里只画出最大的二十个社群，下方比例算上了所有社群。'
+ b.innerHTML='<div class="kicker">唐宋两代的读书人</div><h2>哪些社群联系最密切？</h2><p>唐代的 32,934 条联系里有 2,470 条跨越社群，宋代的 52,491 条里有 6,883 条。只看图中这二十个社群，唐代联系最多的是“孔子与儒学”和“郑玄与经注”。到了宋代，排在前面的是“孔子与儒学”和“孟子与程学”。</p><p class="lite">社群借主要人物和典籍来命名。书中记下的联系，未必意味着两个人有过交往。</p>'
  for(let [p,c] of [T[0][3].Tang,T[0][3].Song].entries()){
  let links=c.top20_links.filter(x=>x[0]!==x[1]).sort((a,b)=>b[2]-a[2]);b.innerHTML+=`<h3>${p?'宋':'唐'}代　${num(c.cross)} / ${num(c.edges)} 条</h3>`+links.slice(0,6).map(([x,y,n])=>pickrow('focusEdge('+[p,x,y]+')',groupNames[0][x]+' · '+groupNames[0][y],n+' 条')).join('')}
  return}
  if(i===1){
- if(k===0){legend.textContent='每个点是一组意思相近的说法。越靠右，文献记载跨越的时间越长。竖线标出这组的中位数。'
- b.innerHTML=`<div class="kicker">如何读图</div><h2>一个说法能传多久？</h2><p>假如一部先秦典籍里有个说法，到了宋代仍有人谈起，前后就跨了一千多年。我们把这类记录按最早出现的年代分为两组。</p><p>先看上面两行。金色是早期组，蓝色是后期组。竖线标出估计还有一半思想能在文献中找到时，已经过去的年数。</p><p>以公元前 ${flag?100:200} 年为界，中文两组相差 ${flag?'1,355':'1,347'} 年，拉丁文相差 ${flag?'20':'75'} 年。</p><p class="lite">到观察结束时还在文献中出现的思想，实际可能流传得更久。部分拉丁文译作沿用底本年代。</p>`
- $('conclusion').textContent=flag?'分界后移一百年，拉丁文早期组从 2 条变为 20 条，中位差从 75 年缩至 20 年。中文两组的差距依旧明显。':lessons[1][0]}
- else{legend.textContent='每个点是一对作品。横轴为两书相距年数，纵轴为思想类别的重合程度。点选查看书名和署名。'
- b.innerHTML='<h2>成书越早，流传就越久吗？</h2><p>成书越早，后人谈论它的机会自然越多。为公平起见，我们只看每部书问世二百年后、六百年内，其他作者的书里还能找到多少同类思想。</p><p>先对每部早期著作的配对取平均，再比较两组。中文相差 0.80 个百分点，拉丁文相差 0.34 个百分点。</p><div id="pairread"></div>';lookPairs(flag)}
+ if(k===0){legend.textContent='一个点代表一组相近的说法。越往右，最早和最晚的记载相隔越久。竖线标出每行的中位数。'
+ b.innerHTML=`<div class="kicker">早期与后期</div><h2>一种说法流传了多久？</h2><p>先秦的书里有个说法，到了宋代还有人提起。两次记载相隔上千年，中间未必代代都有记录。我们按最早见到它的年份，分成早、晚两组。</p><p>金色是早期，蓝色是后期。竖线大致标出经过多少年，还有一半说法能在书里找到。以公元前 200 年为界，中文两组分别是 1,931 年和 584 年。</p><p>图中以公元前 ${flag?100:200} 年为界，中文两组相差 ${flag?'1,355':'1,347'} 年，拉丁文相差 ${flag?'20':'75'} 年。把分界从前 200 年移到前 100 年，拉丁文早期组便从 2 组增至 20 组。</p><p class="lite">最后一个时段仍有记载的说法，实际可能延续得更久。部分拉丁文译作按底本年代排列。</p>`
+ $('conclusion').textContent=flag?'把分界往后挪一百年，拉丁文早期的说法从 2 组增至 20 组，两组相差的年数从 75 年缩到 20 年。中文两组依然相差一千多年。':lessons[1][0]}
+ else{legend.textContent='一个点代表两部书。横着看，两书相隔多少年。竖着看，两书各抽一条思想，恰好同类的机会有多大。'
+ b.innerHTML='<h2>成书越早，后人就越常谈起吗？</h2><p>成书早，留给后人读它的时间自然长。我们给每部书划出同样一段时间，只找晚了至少 200 年、不到 600 年的其他作者的书。</p><p>假如从两部书里各抽一条思想，恰好抽到同一类的机会有多大？把每部书和后作比较的结果取平均，再比较轴心时代和随后六百年的书。早期组略高，中文高 0.80 个百分点，拉丁文高 0.34 个百分点。</p><div id="pairread"></div>';lookPairs(flag)}
  return}
  if(k===0){
- legend.textContent='Band width counts lineage–argument records. Select a band or work to see its evidence.'
- b.innerHTML=`<div class="kicker">Renaissance</div><h2>From quotation to argument</h2><p>For each period, we ask how many active lineages have both a classical witness (100 BCE–100 CE) and a later argumentative use.</p><button class="stlink" onclick="argDetail(42809)">Petrarch on the limits of words</button><h3>How to read the bands</h3><p>One lineage can enter several arguments. The 47 and 22 records shown here correspond to 26 and 9 distinct lineages. One relation can involve more than one lineage.</p>`}
- else{legend.textContent='One circle per work. Filled circles identify a link to a named classical author.'
- b.innerHTML='<h2>Who is named?</h2><p>Choose a work to inspect the names of classical authors. These associations can include paraphrase and attribution.</p>'
+ legend.textContent='色带越宽，论证记录越多。点开色带或书名，可以查到哪种说法用在了哪部书里。'
+ b.innerHTML=`<div class="kicker">文艺复兴</div><h2>古人的话，后来怎样用？</h2><p>一组说法要算进来，既要在公元前 100 年到公元 100 年间有记载，又要有人在所比较的时期用它来支持、阐发、限定或反驳一个观点。</p><button class="stlink" onclick="argDetail(42809)">彼特拉克为什么要引贺拉斯的诗？</button><h3>图里的 47 和 22 从哪来？</h3><p>1050 至 1250 年间，91 组说法里有 26 组符合条件。1350 至 1525 年间，21 组里有 9 组。同一组说法能用在几处论证里，所以图里分别有 47 条和 22 条记录。</p>`}
+ else{legend.textContent='一个圆点代表一部书。亮点表示书里把某个见解和一位古典作者联系了起来。'
+ b.innerHTML='<h2>书里提到了谁？</h2><p>十二世纪前后有 88 部书，其中 19 部把见解与古典作者联系起来，占 21.6%。十五世纪前后有 34 部，其中 11 部有这样的记载，占 32.4%。点开亮点，就能看到作者的名字。作者可以转述前人的看法，也可以直接引用。仅凭名字和见解一起出现，还分不清这两种情形。</p>'
  for(let [k,p] of ['long12','long15'].entries()){let C=T[1][3][p];b.innerHTML+='<h3>'+te[k]+'</h3>'+C.author_works.map(w=>pickrow('readAuthor('+w+')',esc(booksW[1][w][1]),booksW[1][w][0])).join('')}}
 }
 function chooseRow(r){
@@ -85,9 +85,9 @@ function chooseRow(r){
  let eligible=r.vis.filter(v=>v[0]<hist.maxYear)
  if(i===0&&k===1){let C=T[0][3].Tang.reactivated.includes(r.id)?T[0][3].Tang:T[0][3].Song;eligible=[eligible.filter(v=>v[0]<C.start).at(-1),...eligible.filter(v=>v[0]>=C.start&&v[0]<C.stop)].filter(Boolean)}
  let d=i===2?hist.rows.filter(a=>a[1]===r.id).map(a=>pickrow('argDetail('+a[5]+')',a[8]+' · '+a[5],esc(booksW[1][a[2]][1]))).join(''):''
- note(`<div class="kicker">${j?'Latin · ':'中文谱系　'}${r.id}</div><h2>${esc(i===2?r.v[0].idea:r.n)}</h2>${d}${eligible.map(v=>{
+ note(`<div class="kicker">${j?'拉丁文谱系　':'中文谱系　'}${r.id}</div><h2>${esc(i===2?r.v[0].idea:r.n)}</h2>${d}${eligible.map(v=>{
  return `<h3>${j&&v[0]<0?-v[0]+' BCE':yr(v[0])}　${esc(v[1])}</h3><small>${esc(v[2])}</small><p class="quote">${esc(v[7][0].idea)}</p>`
- }).join('')}<button class="stlink" onclick="tab(3,'${langs[j]}/${r.id}')">${j?'Follow the entire lineage':'按文献逐站阅读'}</button><div class="sep"></div>`)
+ }).join('')}<button class="stlink" onclick="tab(3,'${langs[j]}/${r.id}')">${j?'沿着年代读下去':'按文献逐站阅读'}</button><div class="sep"></div>`)
 }
 function readAuthor(w){
  let b=booksW[1][w]
@@ -153,17 +153,17 @@ function kmMedian(a){
 function lifetimes(g,w,H,f,t){
  let L=w<520?83:132,M=w-L-36,dx=x=>L+M*x/2800,dy=(H-63)/4
  for(let x=0;x<=2800;x+=w<600?800:400){rule(g,dx(x),30,dx(x),H-31);txt(g,x+'',dx(x),H-15,ink,14,'center')}
- txt(g,'自首次记录起经过的年数',L,14,ink,15)
+ txt(g,'从最早的记载算起（年）',L,14,ink,15)
  for(let j of [0,1])for(let k of [0,1]){
  let a=tracks[j].filter(r=>+(r.s>=(hist.flag?-100:-200))===k).sort((a,b)=>a.duration-b.duration),y=38+dy*(2*j+k+.6),col=tints[k],m=kmMedian(a),p=dx(m),font=w<520?14:16
- txt(g,(j?'Latin':'中文')+(k?' 后期':' 早期'),L-12,y-8,ink,font,'right')
+ txt(g,(j?'拉丁文':'中文')+(k?' 后期':' 早期'),L-12,y-8,ink,font,'right')
  txt(g,a.length+' 条',L-12,y+13,col,14,'right')
  rule(g,L,y,L+M,y,'#385266')
  let used=new Map()
  for(let r of a){let x=dx(r.duration*f),bin=Math.floor(x/6),u=used.get(bin)||0;used.set(bin,u+1)
  let vy=y+((u+1)>>1)*(u%2?1:-1)*Math.min(5,dy*.033)%(dy*.28)
  orb(g,x,vy,k?2.5:5,col+(k?'b0':'ff'))
- target(x,vy,4,5,display(r)+' · '+r.duration+' 年'+(r.censored?'（截尾）':''),()=>chooseRow(r))}
+ target(x,vy,4,5,display(r)+' · '+r.duration+' 年'+(r.censored?'（最后一个时段仍有记载）':''),()=>chooseRow(r))}
  if(m!=null){rule(g,p,y-dy*.32,p,y+dy*.33,col,2);writeGlow(g,'中位 '+num(m)+' 年',clamp(p,L+48,w-68),y-dy*.425,col,font,'center')}
  }
 }
@@ -188,7 +188,7 @@ function argumentFlow(g,w,H,f,t){
  return L.map(v=>{let rr=rows.filter(a=>a[idx]===v),r={v,y,h:rr.length*z,t:y,b:y,rr};y+=r.h+space;return r})}
  let A=Y([0,1],0,30),B=Y(roles,8,24),C=Y(ids,2,6)
  function show(rr,title){
- note(`<h2>${esc(title)}</h2><p>${rr.length} records · ${new Set(rr.map(v=>v[1])).size} lineages</p>`+rr.map(v=>pickrow('argDetail('+v[5]+')',esc(tracks[1][v[1]].v[0].idea)+'<br><small>'+esc(booksW[1][v[2]][1])+' · '+v[8]+'</small>',v[5])).join(''))
+ note(`<h2>${esc(title)}</h2><p>${rr.length} 条记录，涉及 ${new Set(rr.map(v=>v[1])).size} 组说法</p>`+rr.map(v=>pickrow('argDetail('+v[5]+')',esc(tracks[1][v[1]].v[0].idea)+'<br><small>'+esc(booksW[1][v[2]][1])+' · '+v[8]+'</small>',v[5])).join(''))
  }
  function stream(a,b,x,u,list,col,title){
  if(!list.length)return
@@ -202,10 +202,10 @@ function argumentFlow(g,w,H,f,t){
  for(let a of A)for(let b of B)stream(a,b,x0,x1,a.rr.filter(v=>v[8]===b.v),tints[a.v],te[a.v]+' · '+b.v)
  for(let b of B)for(let c of C)stream(b,c,x1,x2,c.rr.filter(v=>v[8]===b.v),['#7cd8c0','#a5b8ef','#f3c379','#ee8b87'][roles.indexOf(b.v)],b.v+' · '+booksW[1][c.v][1])
  for(let [i,L] of [A,B,C].entries()){let x=[x0,x1,x2][i]
- txt(g,['Period','Argument','Work'][i],x,17,ink,15,'center')
+ txt(g,['时期','如何论证','著作'][i],x,17,ink,15,'center')
  for(let a of L){let y=a.y+a.h/2,s=[periodTags[a.v],a.v,booksW[1][a.v]?.[1]][i],col=i===0?tints[a.v]:i===1?ink:tints[a.rr[0][0]]
  g.fillStyle=col;g.fillRect(x-3,a.y,6,a.h)
- if(i===0){writeGlow(g,w<600?(a.v?'15th':'12th'):s,x-11,y-12,col,15,'right');txt(g,a.rr.length+'',x-12,y+10,ink,16,'right')}
+ if(i===0){writeGlow(g,w<600?(a.v?'15世纪':'12世纪'):s,x-11,y-12,col,15,'right');txt(g,a.rr.length+'',x-12,y+10,ink,16,'right')}
  if(i===1)writeGlow(g,s+' '+a.rr.length,x,y,ink,w<600?12:16,'center')
  if(i===2)writeGlow(g,span(s,Math.max(9,Math.floor((w-x-20)/7.4))),x+10,y,ink,14)
  let anchor=i===0?x/2:i===2?(w+x)/2:x;target(anchor,y,i===1?48:i===2?(w-x)/2:x/2,Math.max(5,a.h/2),s+' · '+a.rr.length,()=>show(a.rr,s))
@@ -219,18 +219,18 @@ function authorFlow(g,w,H,f,t){
  C.works.slice().sort((a,b)=>+C.author_works.includes(b)-+C.author_works.includes(a)).forEach((id,k)=>{
  let x=m+r+k%18*(w-2*m)/18,Y=y+H*.081+Math.floor(k/18)*H*.064,on=C.author_works.includes(id)
  orb(g,x,Y,r*.7*f,on?col:'#324756')
- target(x,Y,r,r,booksW[1][id][1],()=>on?readAuthor(id):note('<h2>'+esc(booksW[1][id][1])+'</h2><p>No named classical author linked in this analysis.</p>'))})
+ target(x,Y,r,r,booksW[1][id][1],()=>on?readAuthor(id):note('<h2>'+esc(booksW[1][id][1])+'</h2><p>在所收材料里，未找到这部书把某个见解与古典作者联系起来的记录。</p>'))})
  }}
 
 
 function eraChart(g,w,H,f,t){
- let h=hist,i=h.i,en=i===2,ids=[[0,1],[6,4],[2,3]][i],names=[['跨社群关系占比','间隔两期后重现的谱系占比'],['各期初见的思想能流传多久（中位年数）','作品间概念重现率'],['Lineages used in argument','Works linked to classical authors']][i]
+ let h=hist,i=h.i,en=i===2,ids=[[0,1],[6,4],[2,3]][i],names=[['跨社群关系占比','至少隔两整期重现的旧说占比'],['思想延续时间的中位数（年）','两书各抽一条思想，同类的概率'],['用古典思想论证的说法占比','提及古典作者及其观点的书占比']][i]
  let S=ids.map(id=>PL.trends.slice(id,id+(i===1?2:1))),years=[...new Set(S.flat(1).flat(1).map(v=>v[0]))].sort((a,b)=>a-b)
  let x0=w<560?40:64,d=(w-x0-16)/years.length,dy=(H-48)/2
  S.forEach((L,p)=>{
  let max=Math.max(...L.flat().map(a=>a[1]||0)),suffix=i===1&&p===0?'年':'%',top=dy*p+43,base=top+dy-45
  txt(g,names[p],x0,top-21,ink,w<540?14:18)
- if(i===1&&w>530){txt(g,'中文',w-120,top-21,coral);txt(g,'Latin',w-67,top-21,blue)}
+ if(i===1&&w>530){txt(g,'中文',w-120,top-21,coral);txt(g,'拉丁文',w-67,top-21,blue)}
  for(let k=0;k<=2;k++){let y=base-k*(base-top)/2;rule(g,x0,y,w-15,y);txt(g,+(max*k/2).toFixed(max<10?1:0)+suffix,x0-6,y,ink,13,'right')}
  years.forEach((yr0,a)=>{
  let x=x0+a*d,bar=d*.67/L.length,show=i!==0||yr0>=700&&yr0<=1300
@@ -243,7 +243,7 @@ function eraChart(g,w,H,f,t){
  })
  })
  years.forEach((y,k)=>{
- let title=yr(y-100)+' – '+yr(y+100),r=(i===1?PL.extra:[PL.extra[+en]]).flatMap(x=>x.times.filter(v=>+v.mid===y)),v=r.map(a=>(en?'Works ':i===1?(PL.extra[0].times.includes(a)?'中文　':'Latin　'):'典籍 ')+a.works+(en?' · Blocks ':' 部　文本块 ')+a.chunks)
+ let title=yr(y-100)+' – '+yr(y+100),r=(i===1?PL.extra:[PL.extra[+en]]).flatMap(x=>x.times.filter(v=>+v.mid===y)),v=r.map(a=>(en?'典籍 ':i===1?(PL.extra[0].times.includes(a)?'中文　':'拉丁文　'):'典籍 ')+a.works+(en?' 部　分析段落 ':' 部　分析段落 ')+a.chunks)
  let body=S.map((L,p)=>names[p]+'　'+L.map(s=>{let n=s.find(v=>v[0]===y)?.[1];return n==null?'—':+n.toFixed(2)+(i===1&&!p?' 年':'%')}).join(' / '))
  target(x0+d*(k+.5),H/2,d/2,H/2,[title,...body].join('\n'),()=>{h.chosen=k;note('<h2>'+title+'</h2>'+[...v,...body].map(x=>'<p>'+x+'</p>').join(''))})})
 }

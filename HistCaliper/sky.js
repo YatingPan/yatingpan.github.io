@@ -24,11 +24,11 @@ async function sky(cluster,j,turn,acl=false){
  }}
  return cluster?[nodes,[],[],info,coords]:[nodes,stats,info,coords]})
  const o=skyO={weights,dates,year:2000,hover:-1,acl,cluster,j,groups,edges,data,meta,names,sel:-1,rot:0,tilt:0,spin:false,zoom:1,tx:0,ty:0,cap:groups.length,kind:'all',rev:0,axes:[],links:[],high:[],hit:[],n:0}
- mount(head(cluster?'思想聚类':'思想社群',cluster?(j?'Semantic clusters in the Latin corpus. Select a point to explore the group.':'依据思想的含义分组。点选光点，查看代表性论述。'):(j?'People, ideas and works linked by recorded relations.':'以主张、转述和论证等关系划分社群。点选社群，查看关联的思想与人物。'),langTabs(j,'swapSky')+(cluster?'':`<select id="cap" aria-label="社群个数"><option value="20">${j?'Top 20':'前二十个社群'}</option><option value="10">${j?'Top 10':'前十个社群'}</option></select>`)+`<button class="play" id="spin" onclick="spin()">${j?'Rotate':'自动旋转'}</button>`)+pane(
- `<div class="tagline"><span id="skCount"></span><div class="smallbar">${cluster?`<button class="stlink" onclick="resetFilters()">${j?'Clear filters':'重置筛选'}</button>`:`<select id="rtype" aria-label="显示关系"><option value="all">${j?'All relations':'全部关系'}</option><option value="cross">${j?'Between groups':'跨社群'}</option><option value="opposes">${j?'Opposes':'反驳'}</option><option value="grounds">${j?'Grounds':'论证'}</option><option value="holds">${j?'Holds':'主张'}</option><option value="elaborates">${j?'Elaborates':'阐发'}</option><option value="reports">${j?'Reports':'转述'}</option><option value="qualifies">${j?'Qualifies':'限定'}</option></select>`}</div></div>`+
- (cluster?skyControls(j):'')+surface(`<div class="chrome"><button onclick="skzoom(1.55)">＋</button><button onclick="skzoom(.65)">−</button><button onclick="skySelect(-1)">${j?'Reset':'复位'}</button></div>`)+
- `<div class="ledge">${j?(cluster?'The three axes retain 9.4% of variance. Distances are exploratory. Dates match any source.':'Line width reflects recorded ties. Fine lines are sampled. Select a group to explore its members.'):cluster?'三轴保留约 '+(j?'9.4':'11.2')+'% 的方差。图上距离仅供探索。按任一来源年份筛选。':'组间曲线按关系总数加粗，细线抽样显示。点选可看组内成员与论证。'}</div><div class="stfoot">${j?'Drag to rotate　·　Scroll to zoom　·　Shift-drag to pan　·　Select a point to read':'拖动旋转　·　滚轮或双指缩放　·　按住 Shift 拖动平移　·　点选查看'}</div>`,
- `<div id="excerpt"></div><div id="skTop"></div><input type="search" aria-label="检索组名或条目" id="skQ" placeholder="${j?'Search by name or idea':'查找组名、人物或思想'}"><div id="skList" class="scrollbox"></div>`))
+ mount(head(cluster?'思想聚类':'思想社群',cluster?(j?'把意思相近的说法归在一起。点开一粒光点，读读这组说法都在讲什么。':'把意思相近的说法归在一起。点开一粒光点，读读这组说法都在讲什么。'):(j?'谁提出了主张，谁转述，谁又反驳？点开一个社群，看看书里把哪些人和观点连在了一起。':'谁提出了主张，谁转述，谁又反驳？点开一个社群，看看书里把哪些人和观点连在了一起。'),langTabs(j,'swapSky')+(cluster?'':`<select id="cap" aria-label="社群个数"><option value="20">${j?'前二十个社群':'前二十个社群'}</option><option value="10">${j?'前十个社群':'前十个社群'}</option></select>`)+`<button class="play" id="spin" onclick="spin()">${j?'自动旋转':'自动旋转'}</button>`)+pane(
+ `<div class="tagline"><span id="skCount"></span><div class="smallbar">${cluster?`<button class="stlink" onclick="resetFilters()">${j?'重置筛选':'重置筛选'}</button>`:`<select id="rtype" aria-label="显示关系"><option value="all">${j?'全部关系':'全部关系'}</option><option value="cross">${j?'跨社群':'跨社群'}</option><option value="opposes">${j?'反驳':'反驳'}</option><option value="grounds">${j?'论证':'论证'}</option><option value="holds">${j?'主张':'主张'}</option><option value="elaborates">${j?'阐发':'阐发'}</option><option value="reports">${j?'转述':'转述'}</option><option value="qualifies">${j?'限定':'限定'}</option></select>`}</div></div>`+
+ (cluster?skyControls(j):'')+surface(`<div class="chrome"><button onclick="skzoom(1.55)">＋</button><button onclick="skzoom(.65)">−</button><button onclick="skySelect(-1)">${j?'复位':'复位'}</button></div>`)+
+ `<div class="ledge">${j?(cluster?'颜色帮你辨认主题。图上距离只供浏览，任一出处的年代符合筛选条件，光点就会出现。':'两个社群之间的联系越多，线就越粗。细线只画出一部分。点开社群，可以读到相关的论述。'):cluster?'颜色帮你辨认主题。图上距离只供浏览，任一'+(j?'拉丁文出处':'中文出处')+'的年代符合筛选条件，光点就会出现。':'两个社群之间的联系越多，线就越粗。细线只画出一部分。点开社群，可以读到相关的论述。'}</div><div class="stfoot">${j?'拖动旋转　·　滚轮缩放　·　按住 Shift 拖动平移　·　点选查看':'拖动旋转　·　滚轮或双指缩放　·　按住 Shift 拖动平移　·　点选查看'}</div>`,
+ `<div id="excerpt"></div><div id="skTop"></div><input type="search" aria-label="检索组名或条目" id="skQ" placeholder="${j?'查找组名、人物或思想':'查找组名、人物或思想'}"><div id="skList" class="scrollbox"></div>`))
  let idx=new Int32Array(data.length).fill(-1)
  groups.forEach(([nodes,stat,books],k)=>{
   let dc=Array(9).fill(0),n=0,coord=[]
@@ -94,7 +94,7 @@ function skyEdges(){
  o.total+=n;if(a===b)continue
  let key=a*100+b;map.set(key,(map.get(key)||0)+n)}
  o.links=Array.from(map,([k,n])=>[Math.floor(k/100),k%100,n]).sort((a,b)=>a[2]-b[2])
- $('skCount').textContent=o.j?o.axes.slice(0,o.cap).filter(a=>a.n).length+' communities　'+num(o.n)+' entities　'+num(o.total)+' relations':o.axes.slice(0,o.cap).filter(a=>a.n).length+(o.cluster?' 个概念簇':' 个社群')+'　'+num(o.n)+(o.cluster?" 条思想":" 个实体")+(o.cluster?'':'　'+num(o.total)+' 条关系');o.rev++
+ $('skCount').textContent=o.j?o.axes.slice(0,o.cap).filter(a=>a.n).length+' 个社群　'+num(o.n)+' 个条目　'+num(o.total)+' 条关系':o.axes.slice(0,o.cap).filter(a=>a.n).length+(o.cluster?' 个主题':' 个社群')+'　'+num(o.n)+(o.cluster?" 条思想":" 个条目")+(o.cluster?'':'　'+num(o.total)+' 条关系');o.rev++
 }
 function skySelect(k){
  let o=skyO;o.sel=k;o.hover=-1;o.drift=false;if(o.cluster){cloudSelect(k);return}let a=o.axes[k],z=a?Math.min(13,.81/a.r):1
@@ -107,7 +107,7 @@ function skyList(){
  let o=skyO,k=o.sel,a=o.axes[k],q=$('skQ').value.toLowerCase(),data=o.data,link=id=>`inspectIdea(${id})`,match=id=>data[id][2]>=0&&o.dates[0][id]<=o.year&&data[id][0].toLowerCase().includes(q)
  $('excerpt').innerHTML='';let top=$('skTop'),list=$('skList'),out=[];list.innerHTML=''
  if(!a){
- top.innerHTML=`<div class="kicker">${languages[o.j]}　·　AAAI 定稿</div><h2>${o.cluster?'概念簇索引':'社群索引'}</h2><p class="lite">${o.cluster?'按论文 K 均值分组。组名依代表思想拟定，点选可查原始簇编号与成员。':o.acl?'按阶段稿原始划分及译名，连线使用现版图谱汇总。':'按实体总数排序，右列为思想数。社群名依核心人物与典籍拟定。'}</p>`
+ top.innerHTML=`<div class="kicker">${languages[o.j]}　·　AAAI 2027</div><h2>${o.cluster?'主题索引':'社群索引'}</h2><p class="lite">${o.cluster?'中文和拉丁文各分为 64 类，每类用有代表性的说法来命名。点开类名就能查看例子和出处。':o.acl?'这里沿用早期分组和译名，连线按现有记载统计。':'按人物、著作和思想的总数排列。右边的数字是这一群里的思想条数。'}</p>`
  for(let v of o.axes.slice(0,o.cap)){if(!v.nodes.length||!v.n)continue;let n=v.nodes.find(id=>q&&match(id))
  if(n!=null||o.names[v.k].toLowerCase().includes(q)||v.stat.join(' ').toLowerCase().includes(q))
  out.push(pickrow('skySelect('+v.k+')',`<i style="background:${v.color}"></i>${o.names[v.k]}${n!=null?'<br><small>'+esc(span(data[n][0],20))+'</small>':''}`,num(v.n)))}
@@ -117,13 +117,13 @@ function skyList(){
  let selected=o.cluster||o.kind==='all'?null:new Set(es.flatMap(v=>v.slice(0,2)))
  let ids=a.rank.map(i=>a.nodes[i]).filter(id=>match(id)&&(!selected||selected.has(id)));if(!o.cluster)ids.sort((x,y)=>data[x][1]-data[y][1]);if(ids.length)inspectIdea(ids[0],true)
  let c=a.dc.map((n,i)=>[n,i]).sort((a,b)=>b[0]-a[0]).slice(0,3)
- top.innerHTML=`<button class="stlink" onclick="skySelect(-1)">返回全图</button><h2>${o.names[k]}</h2>${o.cluster?'<p class="lite">原始概念簇 '+k+' · 代表思想优先</p>':''}<div>${num(a.n)} 条思想${o.cluster?'':'　'+num(es.length)+' 条抽样连线'}</div><p class="lite">${c.map(([n,i])=>domains[i]+' '+(100*n/(a.n||1)).toFixed(1)+'%').join('　')}</p><details><summary>主要来源书目</summary>${a.books.map(b=>esc(b[0])+'　'+num(b[1])).join('<br>')}</details>${o.cluster?'':`<details><summary>关系举例</summary>${es.filter(([i,j])=>data[i][2]>=0&&data[j][2]>=0).slice(0,30).map(([i,j,t])=>pickrow(link(i),esc(data[i][0])+' <b>'+ (roles[t]||'关联')+'</b> '+esc(data[j][0]))).join('')}</details>`}<label for="skQ">${o.cluster?'代表条目优先，按组内位置':'按节点的总连接数'}排序　·　${num(ids.length)} 项</label>`
- out=ids.map(id=>pickrow(link(id),esc(data[id][0]),(o.j?['Idea','Person','Work']:fmt)[data[id][1]]))}
+ top.innerHTML=`<button class="stlink" onclick="skySelect(-1)">返回全图</button><h2>${o.names[k]}</h2>${o.cluster?'<p class="lite">主题编号 '+k+' · 代表性的说法排在前面</p>':''}<div>${num(a.n)} 条思想${o.cluster?'':'　'+num(es.length)+' 条抽样连线'}</div><p class="lite">${c.map(([n,i])=>domains[i]+' '+(100*n/(a.n||1)).toFixed(1)+'%').join('　')}</p><details><summary>主要来源书目</summary>${a.books.map(b=>esc(b[0])+'　'+num(b[1])).join('<br>')}</details>${o.cluster?'':`<details><summary>关系举例</summary>${es.filter(([i,j])=>data[i][2]>=0&&data[j][2]>=0).slice(0,30).map(([i,j,t])=>pickrow(link(i),esc(data[i][0])+' <b>'+ (roles[t]||'关联')+'</b> '+esc(data[j][0]))).join('')}</details>`}<label for="skQ">${o.cluster?'代表条目优先，按图中位置':'按联系的数量'}排序　·　${num(ids.length)} 项</label>`
+ out=ids.map(id=>pickrow(link(id),esc(data[id][0]),(o.j?['思想','人物','著作']:fmt)[data[id][1]]))}
  if(o.j){
- if(!a)top.innerHTML=`<div class="kicker">Latin Corpus　·　AAAI</div><h2>${o.cluster?'Semantic clusters':'Communities'}</h2><p class="lite">${o.cluster?'Labels describe the representative ideas.':'Ranked by entity count. Figures show ideas.'}</p>`
- else top.innerHTML=`<button class="stlink" onclick="skySelect(-1)">Full view</button><h2>${o.names[k]}</h2><p>${num(a.n)} ideas · ${o.cluster?'Cluster '+k:'Community '+k}</p><details><summary>Principal sources</summary>${a.books.map(b=>esc(b[0])+' · '+num(b[1])).join('<br>')}</details>`
+ if(!a)top.innerHTML=`<div class="kicker">拉丁文　·　AAAI 2027</div><h2>${o.cluster?'主题索引':'社群索引'}</h2><p class="lite">${o.cluster?'拉丁文思想分为 64 类。点开类名，查看有代表性的说法和出处。':'按人物、著作和思想的总数排列。右边的数字是这一群里的思想条数。'}</p>`
+ else top.innerHTML=`<button class="stlink" onclick="skySelect(-1)">返回全图</button><h2>${o.names[k]}</h2><p>${num(a.n)} 条思想 · ${o.cluster?'主题 '+k:'社群 '+k}</p><details><summary>主要来源书目</summary>${a.books.map(b=>esc(b[0])+' · '+num(b[1])).join('<br>')}</details>`
  }
- pager('skList',out.length?out:[o.year<2000?(o.j?'No records yet':'此时尚未见到相应记录'):o.j?'No matches':'未找到匹配记录'],32)
+ pager('skList',out.length?out:[o.year<2000?(o.j?'此时还没有相应的记载':'此时尚未见到相应记录'):o.j?'没有找到相符的记录':'未找到匹配记录'],32)
 }
 function skHit(x,y){
  if(skyO.cluster)return cloudHit(x,y);let o=skyO,ans=null,best=10
@@ -177,9 +177,9 @@ function skFrame(g,w,h,t){
 
 
 function skyControls(j){
- let f=(n,a,id)=>`<select aria-label="${n}" id="${id}"><option value="-1">${j?'All ':'全部'}${n}</option>${a.map(([i,s])=>`<option value="${i}">${esc(s)}</option>`).join('')}</select>`
+ let f=(n,a,id)=>`<select aria-label="${n}" id="${id}"><option value="-1">${j?'全部':'全部'}${n}</option>${a.map(([i,s])=>`<option value="${i}">${esc(s)}</option>`).join('')}</select>`
  let years=Array.from({length:15},(_,i)=>i*200-800)
- return `<div class="fline filters">${f(j?'Clusters':'概念簇',cNames[j].map((s,i)=>[i,i+' · '+s]),'cluSel')}${f(j?'Domains':'领域',(j?enDomain:domains).map((s,i)=>[i,s]),'dmSel')}${f(j?'Works':'典籍',booksW[j].map((v,i)=>[i,v[1]]).sort((a,b)=>a[1].localeCompare(b[1],'zh')),'bkSel')}<div>${['y0','y1'].map((id,k)=>`<select id="${id}" aria-label="${k?'终止年（不含）':'起始年'}">${years.map(y=>`<option value="${y}" ${k&&y===2000?'selected':''}>${j?(y<0?-y+' BCE':y||'CE'):yr(y)}</option>`).join('')}</select>`).join(j?' – ':' 至 ')}</div></div>`
+ return `<div class="fline filters">${f(j?'主题':'主题',cNames[j].map((s,i)=>[i,i+' · '+s]),'cluSel')}${f(j?'领域':'领域',(j?enDomain:domains).map((s,i)=>[i,s]),'dmSel')}${f(j?'典籍':'典籍',booksW[j].map((v,i)=>[i,v[1]]).sort((a,b)=>a[1].localeCompare(b[1],'zh')),'bkSel')}<div>${['y0','y1'].map((id,k)=>`<select id="${id}" aria-label="${k?'终止年（不含）':'起始年'}">${years.map(y=>`<option value="${y}" ${k&&y===2000?'selected':''}>${j?(y<0?-y+' BCE':y||'CE'):yr(y)}</option>`).join('')}</select>`).join(j?' – ':' 至 ')}</div></div>`
 }
 function setupCloud(){
  const o=skyO;o.born=performance.now()
@@ -208,7 +208,7 @@ function cloudFilter(){
 function cloudCount(){
  let o=skyO,A=o.axes.filter(a=>a.n&&(o.sel===-1||a.k===o.sel))
  o.n=A.reduce((n,a)=>n+a.n,0)
- $('skCount').textContent=A.length+(o.j?(A.length===1?' cluster　':' clusters　'):' 个概念簇　')+num(o.n)+(o.j?' ideas':' 条思想')
+ $('skCount').textContent=A.length+(o.j?(A.length===1?' 个主题　':' 个主题　'):' 个主题　')+num(o.n)+(o.j?' 条思想':' 条思想')
 }
 function cloudSelect(k){
  let o=skyO;$('cluSel').value=k;let [x,y]=k>=0?o.groups[k][3]:[0,0],z=k>=0?1.57:1
