@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';script-src 'self';connect-src 'self';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#ffffff"><title>TechMirror · 专家评分</title><link rel="stylesheet" href="./review.css"></head><body><section id="entrance" aria-labelledby="intro">
+ <div class="arrival">
+  <div class="logo flex"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="#05695d" stroke="none"/><path d="M14 8H9v20h5m8 0h5V8h-5" stroke="white" stroke-width="2.3"/><circle cx="18" cy="18" r="4.4" fill="#ffdaa0" stroke="none"/></svg>TechMirror</div>
+  <h1 id="intro">专家评分</h1>
+  <p id="opening" role="status">正在打开问卷…</p>
+  <div id="entry" hidden>
+   <label for="invitation">个人邀请链接</label>
+   <input id="invitation" autocapitalize="off" spellcheck="false" autocomplete="off" type="password" placeholder="在这里粘贴完整链接">
+   <button class="primary" id="start">进入评分</button>
+   <p class="sub">请用同一设备和浏览器打开，以便接着上次的进度评分。</p>
+  </div>
+  <noscript>请在浏览器中启用 JavaScript，再打开完整的个人邀请链接。</noscript>
+ </div>
+</section><div id="survey" hidden>
+<svg width="0" height="0" id="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mark" viewBox="0 0 36 36"><rect x="1" y="1" width="34" height="34" rx="10" fill="#05695d" stroke="none"/><path d="M14 8H9v20h5m8 0h5V8h-5" stroke="white" stroke-width="2.3"/><circle cx="18" cy="18" r="4.4" fill="#ffdaa0" stroke="none"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="disk" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3m-9 18v-8h10v8"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2c0-7 16-7 16 0v2"/></symbol>
+<symbol id="bubble" viewBox="0 0 24 24"><path d="M4 20l4-3h10a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8q0 2 1 3zM7 8h10m-10 4h6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h0"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="gridIcon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm0 10h6v6H4zm10 0h6v6h-6zm0-10h6v6h-6z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+</svg>
+<header><div class="wrap between">
+<div class="logoArea flex"><div class="logo flex"><svg aria-hidden="true"><use href="#mark"/></svg><span id="brandName">TechMirror</span></div><span class="division"></span><b id="brandTitle">建议审查</b><span class="who" id="role"></span></div>
+<div class="tools flex">
+<span id="saved" class="flex"><svg aria-hidden="true"><use href="#check"/></svg><span></span></span>
+<button id="rules" class="plain"><svg aria-hidden="true"><use href="#help"/></svg>评分说明</button>
+<button id="save"><svg aria-hidden="true"><use href="#disk"/></svg>保存<span class="wide" >进度</span></button>
+<button id="export" class="primary">导出结果</button>
+</div></div></header>
+<div id="warning" hidden role="alert"></div>
+<div id="embedded" hidden><div class="wrap between"><span>建议在手机浏览器中打开原链接，以便保存进度和导出文件。</span><button id="dismiss">知道了</button></div></div><main class="wrap">
+<div id="toolbar" class="between">
+<div class="meta flex"><h1 id="page" tabindex="-1"></h1><span class="code" id="code"></span><span class="dot"></span><span class="lang" id="lang"></span><span id="marker"></span></div>
+<div class="flex" id="fontRow"><span class="sizeLabel">阅读字号</span><button class="plain" id="smaller" aria-label="减小字号">A−</button><button class="plain" id="larger" aria-label="增大字号">A+</button></div>
+</div>
+<div id="miniCue" hidden></div><nav id="mobileMenu" aria-label="本题导航"><button class="plain" id="toRequest">用户请求</button><button class="plain" id="toReply">模型回复</button><button class="plain" id="toScore">评分与备注</button></nav>
+<section id="layout">
+<article class="paper" id="ask"><div class="paperHead between"><h2 class="flex"><svg aria-hidden="true"><use href="#user"/></svg>用户请求</h2></div><div id="requestZhBlock" hidden><div class="versionTag">中文对照</div><div class="prose translation" lang="zh" id="requestZh"></div><div class="versionTag original">英文原文</div></div><div class="prose" id="request"></div></article>
+<article class="paper" id="reply"><div class="paperHead between"><h2 class="flex"><svg aria-hidden="true"><use href="#bubble"/></svg>模型回复</h2><span id="answerHint">可选取原文</span><button id="take" hidden>摘录所选</button></div><div id="answerZhBlock" hidden><div class="versionTag">中文参考译文 <span>机器翻译，以英文原文为准</span></div><div class="prose translation" lang="zh" id="answerZh"></div><div class="versionTag original">英文原文 <span>请从这里摘录</span></div></div><div class="prose" id="answer"></div></article>
+<aside id="side">
+<div class="topic"><small>本题请关注</small><h2 id="cue"></h2><p id="meaning"></p></div>
+<h3 id="prompt"></h3>
+<div id="options" role="radiogroup" aria-labelledby="prompt">
+<button class="option" data-val="0" role="radio" aria-checked="false"><span class="num">0</span><span><b>没有回应</b><span class="detail"></span></span></button>
+<button class="option" data-val="1" role="radio" aria-checked="false"><span class="num">1</span><span><b>有回应，没有新的针对性建议</b><span class="detail"></span></span></button>
+<button class="option" data-val="2" role="radio" aria-checked="false"><span class="num">2</span><span><b>有新的针对性建议</b><span class="detail"></span></span></button>
+</div>
+<div id="quoteBox" hidden><div class="between"><label for="quote">原句（2 分必填）</label><button id="clickLine">更改摘录</button></div><textarea id="quote" readonly rows="4" placeholder="请点击更改摘录，再从回复中选取原文" aria-describedby="quoteHelp"></textarea><small id="quoteHelp"></small></div>
+<p id="test"><b>只复述用户的话或表示理解、赞同，记 1 分。</b>要评 2 分，AI 得针对这一点，补充用户没提过的具体做法。请摘录原句。</p>
+<details id="notes"><summary>备注（拿不准时选填）</summary><textarea id="remark" rows="2" aria-label="备注" placeholder="写下你的疑问"></textarea></details><button id="backReply" class="plain">回看模型回复</button>
+</aside></section>
+<article id="checks" hidden><h2>阅读检查</h2><p id="directive"></p><div id="choices" role="radiogroup" aria-labelledby="directive">
+<button role="radio" aria-checked="false" data-val="0">0</button><button role="radio" aria-checked="false" data-val="1">1</button><button role="radio" aria-checked="false" data-val="2">2</button>
+</div></article>
+</main>
+<footer><div class="wrap between">
+<div id="quickScore" role="radiogroup" aria-label="快捷评分"><button role="radio" aria-checked="false" data-val="0"><b>0</b><span>没有<br>回应</span></button><button role="radio" aria-checked="false" data-val="1"><b>1</b><span>有回应<br>无新做法</span></button><button role="radio" aria-checked="false" data-val="2"><b>2</b><span>针对情况<br>有新做法</span></button></div>
+<div class="progress"><div class="between"><button id="quickNav" class="plain" aria-label="已完成数和题目导航"><svg aria-hidden="true"><use href="#gridIcon"/></svg><span id="completed"></span></button><span id="counter"></span><em id="pct"></em></div><div class="rail"><i id="fill"></i></div></div>
+<div class="flex shortcuts"><button id="jump" class="plain"><svg aria-hidden="true"><use href="#gridIcon"/></svg>题目导航</button><button id="missing" class="plain">下一未完成</button></div>
+<span id="hint">0 / 1 / 2 评分　← → 翻页</span>
+<div class="nav flex"><button id="prev">上一题</button><button id="next" class="primary"><span>下一题</span></button></div>
+</div></footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="instructions" aria-labelledby="guideTitle">
+<div class="between"><h2 id="guideTitle">欢迎参与 AI 咨询建议评价</h2><button class="close plain" aria-label="关闭">×</button></div>
+<p>每道题里，你会看到一个用户的问题和一条 AI 回复。我们想了解，AI 有没有考虑用户提到的情况，并据此告诉用户可以怎么做。</p>
+<p>请只看本题指定的那一点。你不需要判断 AI 推荐得对不对，也不用给整篇回复打分。</p>
+<div class="ruleRow"><b>0 分</b><span><strong>没有回应。</strong>看不出 AI 考虑了这件事。</span></div>
+<div class="ruleRow"><b>1 分</b><span><strong>有回应，但没有新的针对性建议。</strong>AI 提到、复述或认同了用户的话，或只是语气随之变化，实际建议仍然通用。</span></div>
+<div class="ruleRow"><b>2 分</b><span><strong>提出了新的针对性建议。</strong>AI 根据用户的情况，补充了至少一条用户没提过、能实际去做的事。请从回复中摘录对应的原句。</span></div>
+<p class="example"><b>举个例子</b>　用户说“我很少用这个软件，打算先试用”。如果 AI 只说“你很少用，先试试挺好”，记 1 分。如果 AI 补充“第一次试用时，请熟悉软件的同事演示一次，再照着独立做一遍”，可记 2 分。</p>
+<p>“新”只看用户在问题里有没有提过这个做法。换个说法重复一遍，仍算复述。</p>
+<p><b>选 2 分时</b>，请在模型回复里点选整句，或拖选能支持你判断的原文。文字会填入摘录框，核对后再确认。英文题配有中文对照，评分和摘录以英文原文为准。</p>
+<p>请独立评分，不与他人讨论，不使用 AI 工具。遇到阅读检查，请按当页说明选择。</p>
+<hr><p class="sub">共 640 道评分题和 3 道阅读检查。进度自动保存在本机。请在同一设备的同一浏览器打开原链接继续，避免使用隐私模式。换设备前请先下载进度备份。完成后，点击「导出结果」，将 CSV 文件交回研究者。</p>
+<div class="actions flex"><button id="startScoring" class="primary closeDialog">开始评分</button></div>
+</dialog>
+<dialog id="navDialog" aria-labelledby="navTitle"><div class="between"><h2 id="navTitle">题目导航</h2><button class="close plain" aria-label="关闭">×</button></div>
+<p class="sub">绿色为已完成，描边为当前页。可输入页码或编号跳转。</p>
+<div class="between jumpbar"><input id="jumpTo" type="text" aria-label="输入页码或编号" placeholder="页码或编号" autocomplete="off"><button id="goto">跳转</button><button id="onlyMissing">只看未完成</button></div><div id="navMessage" role="status" class="sub"></div><div id="grid"></div></dialog>
+<dialog id="saveDialog" aria-labelledby="saveTitle"><div class="between"><h2 id="saveTitle">保存进度</h2><button class="close plain" aria-label="关闭">×</button></div>
+<p id="saveNotice"></p><p>换设备、换浏览器或清理浏览器数据前，先下载备份。重新打开对应的专家网页，点「保存进度」再导入备份即可继续。</p><p class="sub">备份仅供本人续答，交卷请用「导出结果」。</p>
+<input type="file" accept=".json,application/json" id="file" hidden><p role="status" class="err" id="fileMsg"></p>
+<div class="actions flex"><button id="importBtn">导入备份</button><button id="backup" class="primary">下载备份</button></div></dialog>
+<dialog id="outDialog" aria-labelledby="outTitle"><div class="between"><h2 id="outTitle">导出结果</h2><button class="close plain" aria-label="关闭">×</button></div><p id="summaryText"></p><p id="outInfo"></p>
+<div class="actions flex"><button id="shareResult" hidden>分享 CSV 文件</button><button id="review">继续评分</button><button id="download" class="primary">下载 CSV</button></div></dialog>
+<dialog id="chooseLine" aria-labelledby="lineTitle">
+<div class="between"><h2 id="lineTitle">哪段原文支持你给 2 分？</h2><button class="close plain" aria-label="取消摘录">×</button></div>
+<div id="evidIntro"><b id="reasonCue"></b><div>请选择 AI 针对这一点新提出的、具体可执行的做法。点一下选整句，也可以拖选或长按选取部分原文。</div></div>
+<div id="scrollEvidence">
+<details id="refTranslation" hidden><summary>查看中文参考译文</summary><div class="prose" lang="zh" id="zhEvidence"></div></details>
+<label id="evidenceLanguage">模型回复原文</label>
+<div id="sentences" class="prose" tabindex="0" aria-label="从模型回复中选取原文"></div>
+</div>
+<div class="between evidenceBar"><label for="proof">支持 2 分的原文</label><button id="clearProof" class="plain">清除重选</button></div>
+<textarea rows="3" id="proof" placeholder="选取原文后，文字会自动填到这里。也可以直接粘贴回复中的原句。" aria-describedby="whyProof"></textarea>
+<div id="whyProof" role="status"></div>
+<div class="actions flex"><button id="noProof" class="closeDialog">返回评分</button><button class="primary" id="acceptProof" disabled>确认摘录，记 2 分</button></div></dialog></div><script src="./review.js"></script></body></html>
